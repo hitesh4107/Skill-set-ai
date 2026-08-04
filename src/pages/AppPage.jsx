@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { getResume } from "../services/resumeStorage";
 import DashboardHeader from "../components/DashboardHeader";
 import ResumeParser from "../components/ResumeParser";
 import ResumeAnalyzer from "../components/ResumeAnalyzer";
@@ -16,6 +17,20 @@ export default function AppPage() {
   const { user } = useAuth();
   const location = useLocation();
   const [resumeText, setResumeText] = useState(location.state?.resumeText || "");
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!resumeText && user?.uid) {
+      getResume(user.uid)
+        .then((saved) => {
+          if (!cancelled && saved?.text) setResumeText(saved.text);
+        })
+        .catch(() => {});
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [resumeText, user?.uid]);
 
   return (
     <div className="min-h-screen bg-bg-main text-white">

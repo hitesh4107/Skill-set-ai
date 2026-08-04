@@ -47,7 +47,7 @@ export default function FileDropzone({ onFileSelected, disabled }) {
         onClick={() => !disabled && inputRef.current?.click()}
         role="button"
         aria-label="Upload resume PDF"
-        className={`group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-16 text-center transition-all cursor-pointer ${
+        className={`group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-16 sm:px-10 sm:py-24 text-center transition-all cursor-pointer ${
           disabled
             ? "border-border opacity-50 cursor-not-allowed"
             : dragOver
@@ -81,8 +81,18 @@ export default function FileDropzone({ onFileSelected, disabled }) {
       </div>
 
       {error && (
-        <div className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
-          {error}
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setError(null);
+              inputRef.current?.click();
+            }}
+            className="shrink-0 rounded-md border border-red-500/40 px-3 py-1.5 text-xs font-medium text-red-400 hover:bg-red-500/10 transition-colors"
+          >
+            Choose file
+          </button>
         </div>
       )}
     </div>
