@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { signUp, logInWithGoogle } from "../services/auth";
 
 function Field({ label, type, value, onChange, placeholder, autoComplete }) {
@@ -26,6 +26,8 @@ export default function Signup() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = location.state?.from || "/app";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -43,7 +45,7 @@ export default function Signup() {
     setLoading(true);
     try {
       await signUp({ name, email, password });
-      navigate("/app");
+      navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(getErrorMessage(err.code));
     } finally {
@@ -56,7 +58,7 @@ export default function Signup() {
     setError(null);
     try {
       await logInWithGoogle();
-      navigate("/app");
+      navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(getErrorMessage(err.code));
     } finally {

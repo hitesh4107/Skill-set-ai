@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-const MAX_SIZE = 5 * 1024 * 1024;
+const MAX_SIZE = 10 * 1024 * 1024;
 
 function validateFile(file) {
   if (!file) return { valid: false, error: "No file selected." };
@@ -8,7 +8,7 @@ function validateFile(file) {
     return { valid: false, error: "Only PDF files are supported." };
   }
   if (file.size > MAX_SIZE) {
-    return { valid: false, error: "File exceeds the 5 MB size limit." };
+    return { valid: false, error: "File exceeds the 10 MB size limit." };
   }
   return { valid: true, error: null };
 }
@@ -69,7 +69,7 @@ export default function FileDropzone({ onFileSelected, disabled }) {
         <p className="mt-2 text-sm text-secondary">
           or <span className="text-primary font-medium">browse files</span>
         </p>
-        <p className="mt-4 text-xs text-secondary">PDF only &middot; up to 5 MB</p>
+        <p className="mt-4 text-xs text-secondary">PDF only &middot; up to 10 MB</p>
 
         <input
           ref={inputRef}

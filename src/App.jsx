@@ -6,6 +6,8 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import UploadPage from "./pages/UploadPage";
 import AppPage from "./pages/AppPage";
+import CertificationsPage from "./pages/CertificationsPage";
+import InterviewPrepPage from "./pages/InterviewPrepPage";
 
 export default function App() {
   return (
@@ -28,6 +30,22 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <AppPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/certifications"
+            element={
+              <ProtectedRoute>
+                <CertificationsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/interview-prep"
+            element={
+              <ProtectedRoute>
+                <InterviewPrepPage />
               </ProtectedRoute>
             }
           />

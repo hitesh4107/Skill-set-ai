@@ -8,7 +8,7 @@ import FileInfoCard from "../components/upload/FileInfoCard";
 import SuccessAnimation from "../components/upload/SuccessAnimation";
 import { SkeletonCard } from "../components/Skeleton";
 import { saveResume, saveResumeText } from "../services/resumeStorage";
-import { extractTextFromPdf } from "../services/fileParser";
+import { extractTextFromPdf, preloadPdfParser } from "../services/fileParser";
 
 const STAGES = {
   idle: "idle",
@@ -18,7 +18,7 @@ const STAGES = {
   error: "error",
 };
 
-const MIN_STAGE_MS = 1100;
+const MIN_STAGE_MS = 350;
 
 function withMinDuration(promise, ms = MIN_STAGE_MS) {
   const delay = new Promise((resolve) => setTimeout(resolve, ms));
@@ -40,6 +40,7 @@ export default function UploadPage() {
     setSelectedFile(selected);
     setStage(STAGES.uploading);
     setProgress(0);
+    preloadPdfParser().catch(() => {});
     try {
       const record = await withMinDuration(saveResume(selected, user?.uid, setProgress));
       setFile(record);
@@ -68,7 +69,7 @@ export default function UploadPage() {
     try {
       const resumeText = await withMinDuration(
         extractTextFromPdf(selectedFile),
-        900
+        200
       );
       if (user?.uid) {
         try {

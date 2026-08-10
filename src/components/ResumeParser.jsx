@@ -1,17 +1,63 @@
+import { useEffect, useRef, useState } from "react";
 import { useGemini } from "../hooks/useGemini";
+import { isGeminiConfigured } from "../config/ai";
+import { extractTextFromPdf, preloadPdfParser } from "../services/fileParser";
+
+const MAX_PDF_SIZE = 10 * 1024 * 1024;
 
 export default function ResumeParser({ resumeText, onResumeTextChange }) {
   const { loading, error, data, execute } = useGemini();
+  const fileInputRef = useRef(null);
+  const [pdfLoading, setPdfLoading] = useState(false);
+  const [pdfError, setPdfError] = useState(null);
+  const [pdfLoaded, setPdfLoaded] = useState(false);
+
+  useEffect(() => {
+    preloadPdfParser().catch(() => {});
+  }, []);
 
   const handleParse = () => {
     execute("parseResume", resumeText);
+  };
+
+  const handleFileSelected = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    setPdfError(null);
+    setPdfLoaded(false);
+
+    if (!file) return;
+
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      setPdfError("Only PDF files are supported.");
+      return;
+    }
+    if (file.size > MAX_PDF_SIZE) {
+      setPdfError("File exceeds the 10 MB size limit.");
+      return;
+    }
+
+    setPdfLoading(true);
+    try {
+      const text = await extractTextFromPdf(file);
+      if (!text.trim()) {
+        setPdfError("No text could be extracted from this PDF. It may be a scanned image.");
+        return;
+      }
+      onResumeTextChange(text);
+      setPdfLoaded(true);
+    } catch {
+      setPdfError("Could not read the PDF. Please try a different file.");
+    } finally {
+      setPdfLoading(false);
+    }
   };
 
   return (
     <section>
       <h2 className="text-xl font-semibold mb-2">Parse Your Resume</h2>
       <p className="text-sm text-secondary mb-4">
-        Paste your resume content. AI extracts name, contact, skills, experience, education, and projects.
+        Paste your resume content or upload a PDF. AI extracts name, contact, skills, experience, education, and projects.
       </p>
       <textarea
         rows={10}
@@ -20,16 +66,62 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
         value={resumeText}
         onChange={(e) => onResumeTextChange(e.target.value)}
       />
-      <div className="mt-3 flex flex-wrap items-center gap-4">
+      <div className="mt-3 flex flex-wrap items-center gap-3">
         <button
           onClick={handleParse}
-          disabled={loading || !resumeText}
+          disabled={loading || !resumeText || !isGeminiConfigured}
           className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {loading ? "Parsing..." : "Parse Resume"}
         </button>
+        <button
+          onClick={() => fileInputRef.current?.click()}
+          disabled={pdfLoading}
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-white hover:border-white/20 disabled:opacity-50 transition-colors"
+        >
+          {pdfLoading ? (
+            <>
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-border border-t-primary" />
+              Reading PDF...
+            </>
+          ) : (
+            <>
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+              </svg>
+              Upload PDF
+            </>
+          )}
+        </button>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="application/pdf,.pdf"
+          className="hidden"
+          onChange={handleFileSelected}
+        />
         <span className="text-xs text-secondary">{resumeText.length} characters</span>
       </div>
+
+      {pdfLoaded && (
+        <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-400">
+          PDF imported. Review the extracted text below and then run the analysis.
+        </div>
+      )}
+
+      {pdfError && (
+        <div className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
+          {pdfError}
+        </div>
+      )}
+
+      {!isGeminiConfigured && (
+        <div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-400">
+          The Gemini API key is not configured, so resume parsing is disabled. Add{" "}
+          <code className="text-amber-300">VITE_GEMINI_API_KEY</code> to your{" "}
+          <code className="text-amber-300">.env</code> file to enable it.
+        </div>
+      )}
 
       {error && (
         <div className="mt-6 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">

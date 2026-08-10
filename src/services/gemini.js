@@ -3,8 +3,8 @@ import aiConfig from "../config/ai";
 
 const genAI = new GoogleGenerativeAI(aiConfig.apiKey);
 
-function getModel() {
-  return genAI.getGenerativeModel({ model: aiConfig.model });
+function getModel(modelId) {
+  return genAI.getGenerativeModel({ model: modelId });
 }
 
 function cleanJson(text) {
@@ -14,7 +14,7 @@ function cleanJson(text) {
     .trim();
 }
 
-function buildPrompt(type, resumeText) {
+function buildPrompt(type, resumeText, context) {
   const base = `You are an expert career advisor and AI recruitment specialist. Analyze the following resume and return a JSON object. No markdown, no code fences, no explanation — only valid JSON.
 
 Resume:
@@ -23,6 +23,7 @@ ${resumeText}
 """
 
 `;
+  const { duration } = context || {};
 
   const prompts = {
     parseResume: `${base}Return a JSON object extracting structured data from the resume:
@@ -47,12 +48,6 @@ Use empty string or empty array when a field is missing.`,
 - "strengths": an array of strings
 - "weaknesses": an array of strings`,
 
-    skillGap: `${base}Return a JSON object with:
-- "currentSkills": array of strings (skills found in resume)
-- "inDemandSkills": array of strings (skills trending in the industry for this role)
-- "gaps": array of strings (missing skills the candidate should learn)
-- "analysis": a string with brief skill gap analysis`,
-
     missingSkills: `${base}Return a JSON object with a single key "missingSkills" which is an array of objects, each with:
 - "skill": string
 - "importance": "high" | "medium" | "low"
@@ -65,12 +60,24 @@ Use empty string or empty array when a field is missing.`,
 - "suggestion": string (how to fix it)
 - "priority": "high" | "medium" | "low"`,
 
-    projects: `${base}Return a JSON object with a single key "recommendedProjects" which is an array of objects, each with:
-- "title": string
-- "description": string
-- "technologies": array of strings
-- "difficulty": "beginner" | "intermediate" | "advanced"
-- "reason": string (why this project helps the candidate)`,
+    projects: `${base}Return a single JSON object (no markdown) with this exact shape:
+{
+  "recommendedProjects": [
+    {
+      "id": string,
+      "title": string,
+      "description": string,
+      "difficulty": "beginner" | "intermediate" | "advanced",
+      "estimatedTime": string,
+      "skillsLearned": [string],
+      "techStack": [string],
+      "githubUrl": string,
+      "learningOutcome": string
+    }
+  ],
+  "summary": string
+}
+Recommend 6-9 portfolio projects tailored to the resume, covering all three difficulty levels. Each project needs at least 3 skillsLearned, 2 techStack items, and a clear learningOutcome.`,
 
     certifications: `${base}Return a JSON object with a single key "recommendedCertifications" which is an array of objects, each with:
 - "name": string
@@ -79,11 +86,29 @@ Use empty string or empty array when a field is missing.`,
 - "relevance": string (why it's relevant to this candidate)
 - "url": string`,
 
-    roadmap: `${base}Return a JSON object with a single key "roadmap" which is an object with keys "30days", "60days", "90days". Each is an array of objects with:
-- "week": string (e.g. "Week 1-2")
-- "focus": string
-- "actions": array of strings
-- "expectedOutcome": string`,
+    roadmap: `${base}The user selected a ${duration}-day career roadmap. Return a single JSON object (no markdown) with this exact shape:
+{
+  "duration": number,
+  "totalWeeks": number,
+  "totalDays": number,
+  "summary": string,
+  "weeks": [
+    {
+      "week": number,
+      "label": string (e.g. "Week 1 · Day 1–7"),
+      "focus": string,
+      "status": "in-progress" | "upcoming" | "locked",
+      "topics": [string],
+      "projects": [string],
+      "videos": [{ "title": string, "source": string, "duration": string }],
+      "articles": [{ "title": string, "source": string }],
+      "leetcode": [{ "title": string, "difficulty": "easy" | "medium" | "hard", "count": number }],
+      "interviewQuestions": [string],
+      "dailyGoals": [{ "day": number, "goal": string, "durationMinutes": number, "done": boolean }]
+    }
+  ]
+}
+Generate one week per 7 days (${Math.ceil(duration / 7)} weeks). First week should be "in-progress" with 2 daily goals marked done, remaining weeks "upcoming". Each week needs at least 3 topics, 1 project, 2 videos, 2 articles, 2 leetcode problems, 2 interview questions, and 6 daily goals.`,
 
     dsa: `${base}Return a JSON object with a single key "recommendations" which is an object with:
 - "topics": array of objects each with "topic" (string), "importance" ("high"|"medium"|"low"), "reason" (string)
@@ -95,20 +120,66 @@ Use empty string or empty array when a field is missing.`,
 - "question": string
 - "expectedAnswer": string
 - "preparationTip": string`,
+
+    fullAnalysis: `${base}Return a single JSON object (no markdown) with this exact shape:
+{
+  "summary": "string (2-3 sentences overview)",
+  "scores": {
+    "resumeScore": number 0-100,
+    "atsScore": number 0-100,
+    "placementReadiness": number 0-100
+  },
+  "strengths": [{ "text": string, "impact": "high" | "medium" | "low" }],
+  "weaknesses": [{ "text": string, "impact": "high" | "medium" | "low" }],
+  "missingSkills": [{ "name": string, "importance": "high" | "medium" | "low" }],
+  "softSkills": [{ "name": string, "importance": "high" | "medium" | "low" }],
+  "technicalSkills": [{ "name": string, "importance": "high" | "medium" | "low" }],
+  "improvements": [{ "section": string, "issue": string, "suggestion": string, "priority": "high" | "medium" | "low" }],
+  "keywordMatch": [{ "keyword": string, "match": number 0-100, "found": boolean }],
+  "industryReadiness": [{ "industry": string, "readiness": number 0-100, "roles": [string], "note": string }]
+}
+Return arrays with at least 5 items for strengths, weaknesses, and improvements.`,
+
+    skillGap: `${base}Return a single JSON object (no markdown) with this exact shape:
+{
+  "categories": [{ "id": string, "label": string, "color": string }],
+  "skills": [{ "name": string, "category": string, "currentLevel": number 0-100, "industryLevel": number 0-100, "priority": "high" | "medium" | "low", "difficulty": "beginner" | "intermediate" | "advanced", "learningTime": string }],
+  "radar": [{ "label": string, "current": number 0-100, "industry": number 0-100 }],
+  "missingSkills": [{ "name": string, "category": string, "importance": "high" | "medium" | "low", "difficulty": "beginner" | "intermediate" | "advanced", "learningTime": string, "resources": [string] }],
+  "summary": string
+}
+Compare skills found in the resume against current industry demand. Categories should be like "frontend", "backend", "devops", "data", "mobile", "testing". Include at least 12 skills and 4 missing skills.`,
   };
 
   return prompts[type] || prompts.parseResume;
 }
 
-async function generate(type, resumeText) {
-  const model = getModel();
-  const prompt = buildPrompt(type, resumeText);
+async function generate(type, resumeText, context) {
+  const prompt = buildPrompt(type, resumeText, context);
+  const modelChain = [aiConfig.model, ...(aiConfig.fallbackModels || [])];
+  const failures = [];
 
-  const result = await model.generateContent(prompt);
-  const response = result.response;
-  const text = response.text().trim();
+  for (let i = 0; i < modelChain.length; i += 1) {
+    const modelId = modelChain[i];
+    try {
+      const model = getModel(modelId);
+      const result = await model.generateContent(prompt);
+      const response = result.response;
+      const text = response.text().trim();
+      const data = JSON.parse(cleanJson(text));
 
-  return JSON.parse(cleanJson(text));
+      if (i > 0) {
+        console.warn(`Gemini: primary model failed, using fallback "${modelId}".`);
+      }
+      return data;
+    } catch (error) {
+      failures.push(`${modelId}: ${error?.message || error}`);
+    }
+  }
+
+  throw new Error(
+    `All Gemini models failed. Tried ${modelChain.length} models. ${failures.join(" | ")}`
+  );
 }
 
 export const GeminiService = {
@@ -120,7 +191,8 @@ export const GeminiService = {
   generateImprovements: (resumeText) => generate("improvements", resumeText),
   generateProjects: (resumeText) => generate("projects", resumeText),
   generateCertifications: (resumeText) => generate("certifications", resumeText),
-  generateRoadmap: (resumeText) => generate("roadmap", resumeText),
+  generateRoadmap: (resumeText, duration) => generate("roadmap", resumeText, { duration }),
   generateDSA: (resumeText) => generate("dsa", resumeText),
   generateInterviewQuestions: (resumeText) => generate("interviewQuestions", resumeText),
+  analyzeFull: (resumeText) => generate("fullAnalysis", resumeText),
 };

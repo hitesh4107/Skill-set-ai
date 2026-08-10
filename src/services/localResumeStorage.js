@@ -25,14 +25,14 @@ function simulateProgress(onProgress) {
   return new Promise((resolve) => {
     let progress = 0;
     const interval = setInterval(() => {
-      progress += Math.random() * 18 + 8;
+      progress += Math.random() * 24 + 12;
       if (progress >= 100) {
         progress = 100;
         clearInterval(interval);
         resolve();
       }
       onProgress?.(Math.min(Math.round(progress), 100));
-    }, 150);
+    }, 60);
   });
 }
 

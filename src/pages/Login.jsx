@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { logIn, logInWithGoogle } from "../services/auth";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { logIn, logInWithGoogle, resetPassword } from "../services/auth";
 
 function Field({ label, type, value, onChange, placeholder, autoComplete }) {
   return (
@@ -22,16 +22,21 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
+  const [resetMessage, setResetMessage] = useState(null);
+  const [resetSending, setResetSending] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = location.state?.from || "/app";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
+    setResetMessage(null);
     try {
       await logIn(email, password);
-      navigate("/app");
+      navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(getErrorMessage(err.code));
     } finally {
@@ -42,13 +47,32 @@ export default function Login() {
   const handleGoogle = async () => {
     setLoading(true);
     setError(null);
+    setResetMessage(null);
     try {
       await logInWithGoogle();
-      navigate("/app");
+      navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(getErrorMessage(err.code));
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    setError(null);
+    setResetMessage(null);
+    if (!email.trim()) {
+      setError("Enter your email above to receive a password reset link.");
+      return;
+    }
+    setResetSending(true);
+    try {
+      await resetPassword(email);
+      setResetMessage(`Password reset link sent to ${email.trim()}.`);
+    } catch (err) {
+      setError(getErrorMessage(err.code));
+    } finally {
+      setResetSending(false);
     }
   };
 
@@ -73,6 +97,12 @@ export default function Login() {
           </div>
         )}
 
+        {resetMessage && (
+          <div className="mb-6 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-400">
+            {resetMessage}
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="space-y-5">
           <Field
             label="Email"
@@ -82,14 +112,26 @@ export default function Login() {
             placeholder="you@example.com"
             autoComplete="email"
           />
-          <Field
-            label="Password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
-            autoComplete="current-password"
-          />
+          <div>
+            <Field
+              label="Password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              autoComplete="current-password"
+            />
+            <div className="mt-2 text-right">
+              <button
+                type="button"
+                onClick={handleForgotPassword}
+                disabled={resetSending}
+                className="text-xs font-medium text-secondary hover:text-primary transition-colors"
+              >
+                {resetSending ? "Sending link..." : "Forgot password?"}
+              </button>
+            </div>
+          </div>
           <button
             type="submit"
             disabled={loading}

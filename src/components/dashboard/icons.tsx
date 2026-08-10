@@ -1,0 +1,136 @@
+interface IconProps {
+  className?: string;
+}
+
+function base(d: string, className = "h-5 w-5", strokeWidth = 1.5) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={strokeWidth}>
+      <path strokeLinecap="round" strokeLinejoin="round" d={d} />
+    </svg>
+  );
+}
+
+export function SparkleIcon({ className }: IconProps) {
+  return base("M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z", className);
+}
+
+export function TargetIcon({ className }: IconProps) {
+  return base("M12 2a10 10 0 100 20 10 10 0 000-20zm0 5a5 5 0 110 10 5 5 0 010-10zm0 3a2 2 0 110 4 2 2 0 010-4z", className);
+}
+
+export function FileTextIcon({ className }: IconProps) {
+  return base("M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z", className);
+}
+
+export function RadarIcon({ className }: IconProps) {
+  return base("M12 21a9 9 0 100-18 9 9 0 000 18zm0-8.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM3.5 12h5m7 0h5", className);
+}
+
+export function ChartLineIcon({ className }: IconProps) {
+  return base("M3 13l4-4 4 4 6-7 4 4M5 21h14", className);
+}
+
+export function FlameIcon({ className }: IconProps) {
+  return base("M12 3c1.5 3-1.5 4.5-1.5 7.5 0 1 .75 1.5 1.5 1.5s1.5-.5 1.5-1.5C13.5 8 15 6 12 3zm0 0c0 3-2 4.5-2 7.5A4 4 0 0014 15a4 4 0 01-4-4c0-2 1-3.5 2-8z", className);
+}
+
+export function ClockIcon({ className }: IconProps) {
+  return base("M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z", className);
+}
+
+export function BoltIcon({ className }: IconProps) {
+  return base("M13 2L4.5 12.5H11L9.5 22 19 10.5h-6.5L13 2z", className);
+}
+
+export function BookIcon({ className }: IconProps) {
+  return base("M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25", className);
+}
+
+export function BadgeIcon({ className }: IconProps) {
+  return base("M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z", className);
+}
+
+export function FolderIcon({ className }: IconProps) {
+  return base("M3.75 6.75h16.5c.414 0 .75.336.75.75v10.5a1.5 1.5 0 01-1.5 1.5H4.5a1.5 1.5 0 01-1.5-1.5V7.5c0-.414.336-.75.75-.75zm0 0l3.96-2.64a2.25 2.25 0 011.224-.36h4.132a2.25 2.25 0 011.224.36L19.5 6.75", className);
+}
+
+export function MicIcon({ className }: IconProps) {
+  return base("M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z", className);
+}
+
+export function RoadIcon({ className }: IconProps) {
+  return base("M12 6v12m-6-6h12M8 3l2 3h4l2-3M8 21l2-3h4l2 3", className);
+}
+
+export function CheckIcon({ className }: IconProps) {
+  return base("M4.5 12.75l6 6 9-13.5", className);
+}
+
+export function ArrowRightIcon({ className }: IconProps) {
+  return base("M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3", className);
+}
+
+export function UploadIcon({ className }: IconProps) {
+  return base("M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5", className);
+}
+
+export function RefreshIcon({ className }: IconProps) {
+  return base("M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99", className);
+}
+
+export function PlayIcon({ className }: IconProps) {
+  return base("M21 12a9 9 0 11-18 0 9 9 0 0118 0z", className);
+}
+
+export function DocumentIcon({ className }: IconProps) {
+  return base("M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 13.5h6m-6 3h3M16.5 21h-9a2.25 2.25 0 01-2.25-2.25V3.75A2.25 2.25 0 016.75 1.5h5.379a2.25 2.25 0 011.59.659l3.122 3.122a2.25 2.25 0 01.659 1.59V18.75A2.25 2.25 0 0116.5 21z", className);
+}
+
+export function ChevronDownIcon({ className }: IconProps) {
+  return base("m19.5 8.25-7.5 7.5-7.5-7.5", className);
+}
+
+export function SearchIcon({ className }: IconProps) {
+  return base("m21 21-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z", className);
+}
+
+export function BookmarkIcon({ className }: IconProps) {
+  return base(
+    "M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z",
+    className
+  );
+}
+
+export function BookmarkFilledIcon({ className }: IconProps) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+    </svg>
+  );
+}
+
+export function LightbulbIcon({ className }: IconProps) {
+  return base(
+    "M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18",
+    className
+  );
+}
+
+export function BriefcaseIcon({ className }: IconProps) {
+  return base(
+    "M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0",
+    className
+  );
+}
+
+export function GithubIcon({ className }: IconProps) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fillRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}

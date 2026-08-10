@@ -1,6 +1,12 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+const appLinks = [
+  { label: "Dashboard", to: "/app" },
+  { label: "Certifications", to: "/certifications" },
+  { label: "Interview Prep", to: "/interview-prep" },
+];
+
 export default function DashboardHeader() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -19,6 +25,19 @@ export default function DashboardHeader() {
           </span>
           <span className="font-semibold text-lg">SkillSetAi</span>
         </Link>
+
+        <nav className="ml-8 hidden md:flex items-center gap-6">
+          {appLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="text-sm text-secondary hover:text-white transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
         <span className="ml-auto hidden sm:block text-sm text-secondary">
           {user?.displayName || user?.email}
         </span>

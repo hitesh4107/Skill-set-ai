@@ -4,7 +4,7 @@ AI-powered resume analysis platform that turns your resume into a personalized c
 
 ## Features
 
-- **Resume Upload** — drag & drop PDF upload with live progress, validation (PDF only, up to 5 MB), and a success animation
+- **Resume Upload** — drag & drop PDF upload with live progress, validation (PDF only, up to 10 MB), and a success animation
 - **Resume Summary** — concise professional summary extracted from your resume
 - **Placement Readiness** — score out of 100 with a detailed breakdown across skills, experience, education, and projects
 - **Skill Gap Analysis** — missing skills compared against industry trends, with resources to bridge the gap
@@ -22,7 +22,7 @@ AI-powered resume analysis platform that turns your resume into a personalized c
 - [Tailwind CSS](https://tailwindcss.com) v4 (dark-first design system)
 - [React Router](https://reactrouter.com) v7
 - [Firebase](https://firebase.google.com) — Auth, Storage, Firestore
-- [Google Gemini](https://ai.google.dev) (`gemini-2.5-flash-lite`) for all AI analysis
+- [Google Gemini](https://ai.google.dev) for all AI analysis, with a free-tier model fallback chain: `gemini-3.1-flash-lite` → `gemini-3.5-flash-lite` → `gemini-3.6-flash` → `gemini-3.5-flash` → `gemini-2.5-flash`
 - [pdfjs-dist](https://www.npmjs.com/package/pdfjs-dist) for client-side PDF text extraction
 
 ## Getting Started
@@ -54,6 +54,10 @@ VITE_FIREBASE_APP_ID=your-app-id
 
 # Google Gemini
 VITE_GEMINI_API_KEY=your-gemini-api-key
+# Primary model override (optional). Defaults to gemini-3.1-flash-lite.
+# On failure it auto-falls back through: gemini-3.5-flash-lite, gemini-3.6-flash,
+# gemini-3.5-flash, gemini-2.5-flash
+VITE_GEMINI_MODEL=gemini-3.1-flash-lite
 ```
 
 > If Firebase variables are missing, the app runs in **demo mode**: auth is skipped and resume uploads fall back to local browser storage, so you can still try the UI.
