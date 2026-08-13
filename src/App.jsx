@@ -8,6 +8,7 @@ import UploadPage from "./pages/UploadPage";
 import AppPage from "./pages/AppPage";
 import CertificationsPage from "./pages/CertificationsPage";
 import InterviewPrepPage from "./pages/InterviewPrepPage";
+import ChatPage from "./pages/ChatPage";
 
 export default function App() {
   return (
@@ -46,6 +47,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <InterviewPrepPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/chat"
+            element={
+              <ProtectedRoute>
+                <ChatPage />
               </ProtectedRoute>
             }
           />

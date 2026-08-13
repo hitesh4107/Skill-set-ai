@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import DashboardWidget from "../DashboardWidget";
-import { BoltIcon, UploadIcon, RefreshIcon, RoadIcon, MicIcon, BadgeIcon } from "../icons";
+import { BoltIcon, UploadIcon, RefreshIcon, RoadIcon, MicIcon, BadgeIcon, SparkleIcon } from "../icons";
 
 interface QuickAction {
   label: string;
@@ -54,6 +54,13 @@ export default function QuickActionsWidget({
       description: "Timed practice questions",
       icon: <MicIcon className="h-5 w-5" />,
       href: "/interview-prep",
+      tone: "ghost",
+    },
+    {
+      label: "AI Assistant",
+      description: "Chat about your career",
+      icon: <SparkleIcon className="h-5 w-5" />,
+      href: "/chat",
       tone: "ghost",
     },
   ];

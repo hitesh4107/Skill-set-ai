@@ -5,6 +5,7 @@ const appLinks = [
   { label: "Dashboard", to: "/app" },
   { label: "Certifications", to: "/certifications" },
   { label: "Interview Prep", to: "/interview-prep" },
+  { label: "AI Assistant", to: "/chat" },
 ];
 
 export default function DashboardHeader() {

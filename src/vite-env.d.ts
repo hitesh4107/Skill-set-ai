@@ -10,6 +10,10 @@ interface ImportMetaEnv {
   readonly VITE_GEMINI_API_KEY?: string;
   readonly VITE_GEMINI_MODEL?: string;
   readonly VITE_ANALYSIS_PROVIDER?: string;
+  readonly VITE_SKILLGAP_PROVIDER?: string;
+  readonly VITE_ROADMAP_PROVIDER?: string;
+  readonly VITE_PROJECTS_PROVIDER?: string;
+  readonly VITE_CHAT_PROVIDER?: string;
 }
 
 interface ImportMeta {
