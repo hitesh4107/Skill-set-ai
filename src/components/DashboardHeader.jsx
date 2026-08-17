@@ -6,6 +6,8 @@ const appLinks = [
   { label: "Certifications", to: "/certifications" },
   { label: "Interview Prep", to: "/interview-prep" },
   { label: "AI Assistant", to: "/chat" },
+  { label: "Profile", to: "/profile" },
+  { label: "Settings", to: "/settings" },
 ];
 
 export default function DashboardHeader() {
@@ -39,9 +41,9 @@ export default function DashboardHeader() {
           ))}
         </nav>
 
-        <span className="ml-auto hidden sm:block text-sm text-secondary">
+        <Link to="/profile" className="ml-auto hidden sm:block text-sm text-secondary hover:text-white transition-colors">
           {user?.displayName || user?.email}
-        </span>
+        </Link>
         <button
           onClick={handleLogout}
           className="ml-3 rounded-lg border border-border px-4 py-1.5 text-sm text-secondary hover:text-white hover:border-white/20 transition-colors"

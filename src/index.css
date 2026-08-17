@@ -98,3 +98,34 @@ body {
   }
 }
 
+html.light-mode {
+  --color-bg-main: #f8f9fa;
+  --color-card: #ffffff;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+}
+
+html.light-mode body {
+  color: #111827;
+}
+
+html.light-mode .glass {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+html.light-mode .dashboard-bg {
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(249, 115, 22, 0.06), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 20%, rgba(56, 189, 248, 0.04), transparent 60%),
+    #f8f9fa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
