@@ -7,7 +7,7 @@ export function useSkillGap() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const analyze = useCallback(async (resumeText: string): Promise<SkillGapResult | null> => {
+  const analyze = useCallback(async (resumeText: string, targetRole?: string): Promise<SkillGapResult | null> => {
     if (!resumeText?.trim()) {
       setError("Paste your resume before running the skill gap analysis.");
       return null;
@@ -18,7 +18,7 @@ export function useSkillGap() {
     setResult(null);
 
     try {
-      const data = await skillGapProvider.analyze(resumeText);
+      const data = await skillGapProvider.analyze(resumeText, targetRole);
       setResult(data);
       return data;
     } catch (err) {

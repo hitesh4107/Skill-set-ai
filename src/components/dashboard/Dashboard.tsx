@@ -15,19 +15,22 @@ import RecommendedSkillsWidget from "./widgets/RecommendedSkillsWidget";
 import CertificationsWidget from "./widgets/CertificationsWidget";
 import InterviewPrepWidget from "./widgets/InterviewPrepWidget";
 import { SparkleIcon, RefreshIcon } from "./icons";
+import JobRoleSelector from "../JobRoleSelector";
 
 interface DashboardProps {
   resumeText: string;
   userName?: string;
+  targetRole?: string;
+  onTargetRoleChange?: (role: string) => void;
 }
 
-export default function Dashboard({ resumeText, userName }: DashboardProps) {
+export default function Dashboard({ resumeText, userName, targetRole, onTargetRoleChange }: DashboardProps) {
   const { analysis, loading, progress, stage, stageLabel, error, provider, analyze } =
     useResumeAnalysis();
   const dashboardData = useDashboardData(resumeText, analysis);
 
   const handleAnalyze = () => {
-    analyze(resumeText);
+    analyze(resumeText, targetRole);
   };
 
   return (
@@ -45,11 +48,17 @@ export default function Dashboard({ resumeText, userName }: DashboardProps) {
           </div>
         </div>
 
-        <span className="hidden sm:block sm:ml-auto">
+        <div className="hidden sm:block sm:ml-auto">
           <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary">
             Powered by {provider}
           </span>
-        </span>
+        </div>
+
+        {onTargetRoleChange && (
+          <div className="w-full max-w-md">
+            <JobRoleSelector value={targetRole || ""} onChange={onTargetRoleChange} />
+          </div>
+        )}
 
         <button
           onClick={handleAnalyze}
@@ -98,10 +107,10 @@ export default function Dashboard({ resumeText, userName }: DashboardProps) {
 
           <ScoreTrio scores={analysis.scores} />
 
-          <SkillGapAnalysis resumeText={resumeText} />
+          <SkillGapAnalysis resumeText={resumeText} targetRole={targetRole} />
 
           <div id="roadmap" className="scroll-mt-24">
-            <Roadmap resumeText={resumeText} />
+            <Roadmap resumeText={resumeText} targetRole={targetRole} />
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -128,7 +137,7 @@ export default function Dashboard({ resumeText, userName }: DashboardProps) {
             <RecommendedSkillsWidget skills={analysis.missingSkills} />
           </div>
 
-          <RecommendedProjects resumeText={resumeText} />
+          <RecommendedProjects resumeText={resumeText} targetRole={targetRole} />
 
           <CertificationsWidget certifications={dashboardData.certifications} />
         </div>

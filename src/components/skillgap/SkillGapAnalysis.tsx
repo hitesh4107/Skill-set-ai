@@ -10,14 +10,15 @@ import MissingSkillsList from "./MissingSkillsList";
 
 interface SkillGapAnalysisProps {
   resumeText: string;
+  targetRole?: string;
 }
 
-export default function SkillGapAnalysis({ resumeText }: SkillGapAnalysisProps) {
+export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAnalysisProps) {
   const { result, loading, error, provider, analyze } = useSkillGap();
   const [activeCategory, setActiveCategory] = useState("all");
 
   const handleAnalyze = () => {
-    analyze(resumeText);
+    analyze(resumeText, targetRole);
   };
 
   const filteredSkills = useMemo<SkillEntry[]>(() => {

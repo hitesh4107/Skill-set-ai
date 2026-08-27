@@ -18,6 +18,6 @@ function resolveProvider(): SkillGapProvider {
 
 export const skillGapProvider = resolveProvider();
 
-export function analyzeSkillGap(resumeText: string): ReturnType<SkillGapProvider["analyze"]> {
-  return skillGapProvider.analyze(resumeText);
+export function analyzeSkillGap(resumeText: string, targetRole?: string): ReturnType<SkillGapProvider["analyze"]> {
+  return skillGapProvider.analyze(resumeText, targetRole);
 }

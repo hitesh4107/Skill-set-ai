@@ -49,5 +49,5 @@ export interface RoadmapResult {
 export interface RoadmapProvider {
   readonly id: string;
   readonly label: string;
-  analyze(resumeText: string, duration: RoadmapDuration): Promise<RoadmapResult>;
+  analyze(resumeText: string, duration: RoadmapDuration, targetRole?: string): Promise<RoadmapResult>;
 }

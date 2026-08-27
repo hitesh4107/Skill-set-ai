@@ -292,7 +292,7 @@ function buildDailyGoals(
   }));
 }
 
-export function buildRoadmap(resumeText: string, duration: RoadmapDuration): RoadmapResult {
+export function buildRoadmap(resumeText: string, duration: RoadmapDuration, targetRole?: string): RoadmapResult {
   const random = seededRandom(`${resumeText || "skillsetai"}-${duration}`);
   const totalWeeks = DURATION_WEEKS[duration];
   const weeks: WeekPlan[] = [];
@@ -323,7 +323,7 @@ export function buildRoadmap(resumeText: string, duration: RoadmapDuration): Roa
     duration,
     totalWeeks,
     totalDays,
-    summary: `Your ${duration}-day roadmap is ready. It's organized into ${totalWeeks} weekly sprints covering core skills, projects, DSA practice, and interview readiness. Week 1 is your active sprint — check off daily goals to track progress.`,
+    summary: `Your ${duration}-day roadmap for ${targetRole || "your career goals"} is ready. It's organized into ${totalWeeks} weekly sprints covering core skills, projects, DSA practice, and interview readiness. Week 1 is your active sprint — check off daily goals to track progress.`,
     weeks,
     generatedAt: new Date().toISOString(),
   };

@@ -1,9 +1,8 @@
 import type { Project, ProjectDifficulty } from "../../types/projects";
 
-const GITHUB_HANDLE = "hitesh4107";
-
 interface SeedProject extends Omit<Project, "id" | "githubUrl"> {
   slug: string;
+  githubTemplate: string;
 }
 
 type RankedProject = SeedProject & { overlap: number };
@@ -20,6 +19,7 @@ const SEED_PROJECTS: SeedProject[] = [
     techStack: ["React", "Tailwind CSS", "Vite", "Vercel"],
     learningOutcome:
       "Ship a live, recruiter-ready site and learn the full flow from code to deployment.",
+    githubTemplate: "https://github.com/vercel/next.js/tree/canary/examples/portfolio",
   },
   {
     slug: "weather-dashboard",
@@ -32,6 +32,7 @@ const SEED_PROJECTS: SeedProject[] = [
     techStack: ["JavaScript", "OpenWeather API", "CSS Grid", "localStorage"],
     learningOutcome:
       "Comfortably consume REST APIs and manage async state in a real application.",
+    githubTemplate: "https://github.com/JS-Challenges/weather-app",
   },
   {
     slug: "todo-app",
@@ -44,6 +45,7 @@ const SEED_PROJECTS: SeedProject[] = [
     techStack: ["React", "Vite", "Tailwind CSS", "localStorage"],
     learningOutcome:
       "Master component state, lifting state up, and writing reusable, readable components.",
+    githubTemplate: "https://github.com/reactjs/react.dev/tree/main/src",
   },
   {
     slug: "ai-resume-analyzer",
@@ -56,6 +58,7 @@ const SEED_PROJECTS: SeedProject[] = [
     techStack: ["React", "Node.js", "Gemini API", "Tailwind CSS"],
     learningOutcome:
       "Build a polished AI-powered product and learn to handle streaming, errors, and loading UX.",
+    githubTemplate: "https://github.com/vercel/next.js/tree/canary/examples",
   },
   {
     slug: "ecommerce-storefront",
@@ -68,6 +71,7 @@ const SEED_PROJECTS: SeedProject[] = [
     techStack: ["Next.js", "PostgreSQL", "Stripe", "Tailwind CSS"],
     learningOutcome:
       "Experience building a real product end-to-end with payments, auth, and persistent data.",
+    githubTemplate: "https://github.com/vercel/next.js/tree/canary/examples/with-stripe",
   },
   {
     slug: "realtime-chat-dashboard",
@@ -80,6 +84,7 @@ const SEED_PROJECTS: SeedProject[] = [
     techStack: ["WebSockets", "React", "Node.js", "Recharts"],
     learningOutcome:
       "Understand real-time architecture and how to stream and visualize live data.",
+    githubTemplate: "https://github.com/socketio/socket.io/tree/main/examples",
   },
   {
     slug: "ci-cd-pipeline",
@@ -92,6 +97,7 @@ const SEED_PROJECTS: SeedProject[] = [
     techStack: ["Docker", "GitHub Actions", "AWS ECS", "Terraform"],
     learningOutcome:
       "Automate a full delivery pipeline and deploy production-ready infrastructure.",
+    githubTemplate: "https://github.com/actions/starter-workflows",
   },
   {
     slug: "ml-sentiment-classifier",
@@ -104,6 +110,7 @@ const SEED_PROJECTS: SeedProject[] = [
     techStack: ["Python", "scikit-learn", "Pandas", "FastAPI"],
     learningOutcome:
       "Go from raw dataset to a deployed ML API with proper evaluation and preprocessing.",
+    githubTemplate: "https://github.com/fastapi/fastapi/tree/master/docs_src",
   },
   {
     slug: "url-shortener",
@@ -116,17 +123,23 @@ const SEED_PROJECTS: SeedProject[] = [
     techStack: ["Node.js", "Redis", "PostgreSQL", "NGINX"],
     learningOutcome:
       "Apply core system design patterns and scale a service beyond a single instance.",
+    githubTemplate: "https://github.com/nodejs/node/tree/main/lib",
   },
 ];
 
-export function buildRecommendedProjects(resumeText: string): Project[] {
+export function buildRecommendedProjects(resumeText: string, targetRole?: string): Project[] {
   const normalized = resumeText.toLowerCase();
+  const roleLower = targetRole?.toLowerCase() || "";
 
   const boosted: RankedProject[] = SEED_PROJECTS.map((project) => {
     const overlap = project.skillsLearned.filter((skill) =>
       normalized.includes(skill.toLowerCase())
     ).length;
-    return { ...project, overlap };
+    const roleBoost = roleLower && (
+      project.techStack.some((t) => roleLower.includes(t.toLowerCase())) ||
+      project.skillsLearned.some((s) => roleLower.includes(s.toLowerCase()))
+    ) ? 2 : 0;
+    return { ...project, overlap: overlap + roleBoost };
   });
 
   const ranked = boosted.sort(
@@ -143,7 +156,7 @@ export function buildRecommendedProjects(resumeText: string): Project[] {
     estimatedTime: project.estimatedTime,
     skillsLearned: [...project.skillsLearned],
     techStack: [...project.techStack],
-    githubUrl: `https://github.com/${GITHUB_HANDLE}/${project.slug}`,
+    githubUrl: project.githubTemplate,
     learningOutcome: project.learningOutcome,
   }));
 }

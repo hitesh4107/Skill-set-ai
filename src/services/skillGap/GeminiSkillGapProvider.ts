@@ -106,8 +106,8 @@ export class GeminiSkillGapProvider implements SkillGapProvider {
   readonly id = "gemini";
   readonly label = "Gemini AI";
 
-  async analyze(resumeText: string): Promise<SkillGapResult> {
-    const raw = await GeminiService.generateSkillGap(resumeText);
+  async analyze(resumeText: string, targetRole?: string): Promise<SkillGapResult> {
+    const raw = await GeminiService.generateSkillGap(resumeText, targetRole);
     return normalizeSkillGap(raw);
   }
 }

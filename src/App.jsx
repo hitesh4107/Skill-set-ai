@@ -8,7 +8,7 @@ import UploadPage from "./pages/UploadPage";
 import AppPage from "./pages/AppPage";
 import CertificationsPage from "./pages/CertificationsPage";
 import InterviewPrepPage from "./pages/InterviewPrepPage";
-import ChatPage from "./pages/ChatPage";
+import LeetCodePage from "./pages/LeetCodePage";
 import ProfilePage from "./pages/ProfilePage";
 import SettingsPage from "./pages/SettingsPage";
 
@@ -53,10 +53,10 @@ export default function App() {
             }
           />
           <Route
-            path="/chat"
+            path="/leetcode"
             element={
               <ProtectedRoute>
-                <ChatPage />
+                <LeetCodePage />
               </ProtectedRoute>
             }
           />

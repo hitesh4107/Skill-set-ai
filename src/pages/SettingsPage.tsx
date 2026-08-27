@@ -112,6 +112,7 @@ export default function SettingsPage() {
   const [deleteConfirm, setDeleteConfirm] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const handlePasswordReset = async () => {
     setPasswordMsg(null);
@@ -151,30 +152,78 @@ export default function SettingsPage() {
     navigate("/");
   };
 
+  const selectSection = (id: SectionId) => {
+    setActiveSection(id);
+    setMobileNavOpen(false);
+  };
+
   return (
     <div className="dashboard-bg min-h-screen text-white">
       <DashboardHeader />
 
-      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-10">
-        <div className="flex items-center gap-3 mb-8">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary text-xl">
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-10">
+        <div className="flex items-center gap-3 mb-6 sm:mb-8">
+          <span className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary text-lg sm:text-xl">
             ⚙️
           </span>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-            <p className="text-sm text-secondary">Manage your preferences and account</p>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Settings</h1>
+            <p className="text-xs sm:text-sm text-secondary">Manage your preferences and account</p>
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          <nav className="lg:w-56 shrink-0">
-            <div className="flex lg:flex-col gap-1 overflow-x-auto pb-2 lg:pb-0">
+        {/* Mobile section picker */}
+        <div className="lg:hidden mb-6">
+          <button
+            onClick={() => setMobileNavOpen(!mobileNavOpen)}
+            className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium"
+          >
+            <span className="flex items-center gap-2">
+              <span>{SECTION_META[activeSection].icon}</span>
+              {SECTION_META[activeSection].label}
+            </span>
+            <svg
+              className={`h-4 w-4 text-secondary transition-transform ${mobileNavOpen ? "rotate-180" : ""}`}
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          {mobileNavOpen && (
+            <div className="mt-2 rounded-xl border border-white/10 bg-white/5 p-2 space-y-1">
               {SECTION_IDS.map((id) => {
                 const meta = SECTION_META[id];
                 return (
                   <button
                     key={id}
-                    onClick={() => setActiveSection(id)}
+                    onClick={() => selectSection(id)}
+                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                      activeSection === id
+                        ? "bg-primary/15 text-primary"
+                        : "text-secondary hover:text-white hover:bg-white/5"
+                    } ${id === "delete" ? "text-red-400 hover:text-red-400" : ""}`}
+                  >
+                    <span className="text-base">{meta.icon}</span>
+                    {meta.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+          {/* Desktop sidebar */}
+          <nav className="hidden lg:block lg:w-56 shrink-0">
+            <div className="flex lg:flex-col gap-1">
+              {SECTION_IDS.map((id) => {
+                const meta = SECTION_META[id];
+                return (
+                  <button
+                    key={id}
+                    onClick={() => selectSection(id)}
                     className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium whitespace-nowrap transition-colors ${
                       activeSection === id
                         ? "bg-primary/15 text-primary"
@@ -189,26 +238,26 @@ export default function SettingsPage() {
             </div>
           </nav>
 
-          <div className="flex-1 min-w-0 space-y-8">
+          <div className="flex-1 min-w-0 space-y-6 sm:space-y-8">
             {activeSection === "appearance" && (
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 <div>
                   <SectionHeading id="appearance" />
                   <GlassCard>
-                    <SectionHeading id="theme" />
-                    <div className="grid grid-cols-3 gap-3">
+                    <p className="text-sm font-semibold text-white mb-3">Theme</p>
+                    <div className="grid grid-cols-3 gap-2 sm:gap-3">
                       {THEMES.map((t) => (
                         <button
                           key={t.value}
                           onClick={() => update("theme", t.value)}
-                          className={`flex flex-col items-center gap-2 rounded-xl border-2 p-4 transition-all ${
+                          className={`flex flex-col items-center gap-2 rounded-xl border-2 p-3 sm:p-4 transition-all ${
                             settings.theme === t.value
                               ? "border-primary bg-primary/10"
                               : "border-white/10 hover:border-white/20 bg-white/5"
                           }`}
                         >
-                          <span className="text-2xl">{t.icon}</span>
-                          <span className="text-sm font-medium">{t.label}</span>
+                          <span className="text-xl sm:text-2xl">{t.icon}</span>
+                          <span className="text-xs sm:text-sm font-medium">{t.label}</span>
                         </button>
                       ))}
                     </div>
@@ -216,7 +265,7 @@ export default function SettingsPage() {
 
                   <GlassCard className="mt-4">
                     <p className="text-sm font-semibold text-white mb-3">Accent Color</p>
-                    <div className="flex gap-3">
+                    <div className="flex flex-wrap gap-3">
                       {ACCENTS.map((a) => (
                         <button
                           key={a.value}
@@ -312,7 +361,7 @@ export default function SettingsPage() {
             )}
 
             {activeSection === "notifications" && (
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 <div>
                   <SectionHeading id="notifications" />
                   <GlassCard>
@@ -356,26 +405,26 @@ export default function SettingsPage() {
             )}
 
             {activeSection === "account" && (
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 <div>
                   <SectionHeading id="account" />
                   <GlassCard>
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between border-b border-white/5 pb-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0 border-b border-white/5 pb-4">
                         <div>
                           <p className="text-sm font-medium text-white">Name</p>
                           <p className="text-xs text-secondary">{user?.displayName || "Not set"}</p>
                         </div>
                         <span className="text-xs text-secondary">Managed by auth provider</span>
                       </div>
-                      <div className="flex items-center justify-between border-b border-white/5 pb-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0 border-b border-white/5 pb-4">
                         <div>
                           <p className="text-sm font-medium text-white">Email</p>
-                          <p className="text-xs text-secondary">{user?.email || "Not set"}</p>
+                          <p className="text-xs text-secondary break-all">{user?.email || "Not set"}</p>
                         </div>
                         <span className="text-xs text-secondary">Verified: {user?.emailVerified ? "Yes" : "No"}</span>
                       </div>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0">
                         <div>
                           <p className="text-sm font-medium text-white">Provider</p>
                           <p className="text-xs text-secondary">
@@ -389,17 +438,17 @@ export default function SettingsPage() {
                   <GlassCard className="mt-4">
                     <p className="text-sm font-semibold text-white mb-1">Change Password</p>
                     <p className="text-xs text-secondary mb-4">We'll send a password reset link to your email</p>
-                    <div className="flex gap-3">
+                    <div className="flex flex-col sm:flex-row gap-3">
                       <input
                         type="email"
                         placeholder={user?.email || "your@email.com"}
                         value={passwordEmail}
                         onChange={(e) => setPasswordEmail(e.target.value)}
-                        className="flex-1 rounded-lg border border-border bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:border-primary placeholder:text-white/30"
+                        className="flex-1 min-w-0 rounded-lg border border-border bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:border-primary placeholder:text-white/30"
                       />
                       <button
                         onClick={handlePasswordReset}
-                        className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover transition-colors"
+                        className="shrink-0 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover transition-colors"
                       >
                         Send Reset Link
                       </button>
@@ -426,7 +475,7 @@ export default function SettingsPage() {
             )}
 
             {activeSection === "privacy" && (
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 <div>
                   <SectionHeading id="privacy" />
                   <GlassCard>
@@ -456,7 +505,7 @@ export default function SettingsPage() {
             )}
 
             {activeSection === "security" && (
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 <div>
                   <SectionHeading id="security" />
                   <GlassCard>
@@ -495,16 +544,16 @@ export default function SettingsPage() {
             )}
 
             {activeSection === "help" && (
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 <div>
                   <SectionHeading id="help" />
                   <GlassCard>
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       <a
                         href="https://github.com/anomalyco/opencode/issues"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-4 hover:border-primary/30 hover:bg-white/[0.07] transition-all"
+                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3 sm:p-4 hover:border-primary/30 hover:bg-white/[0.07] transition-all"
                       >
                         <div>
                           <p className="text-sm font-medium text-white">Documentation</p>
@@ -516,7 +565,7 @@ export default function SettingsPage() {
                         href="https://github.com/anomalyco/opencode/issues"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-4 hover:border-primary/30 hover:bg-white/[0.07] transition-all"
+                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3 sm:p-4 hover:border-primary/30 hover:bg-white/[0.07] transition-all"
                       >
                         <div>
                           <p className="text-sm font-medium text-white">Report a Bug</p>
@@ -528,7 +577,7 @@ export default function SettingsPage() {
                         href="https://github.com/anomalyco/opencode"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-4 hover:border-primary/30 hover:bg-white/[0.07] transition-all"
+                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3 sm:p-4 hover:border-primary/30 hover:bg-white/[0.07] transition-all"
                       >
                         <div>
                           <p className="text-sm font-medium text-white">GitHub Repository</p>
@@ -566,7 +615,7 @@ export default function SettingsPage() {
             )}
 
             {activeSection === "feedback" && (
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 <div>
                   <SectionHeading id="feedback" />
                   <GlassCard>
@@ -586,7 +635,7 @@ export default function SettingsPage() {
                       <div className="space-y-4">
                         <div>
                           <p className="text-sm font-medium text-white mb-2">Type</p>
-                          <div className="flex gap-2">
+                          <div className="flex flex-wrap gap-2">
                             {([
                               { value: "bug", label: "Bug Report", icon: "🐛" },
                               { value: "feature", label: "Feature Request", icon: "💡" },
@@ -595,7 +644,7 @@ export default function SettingsPage() {
                               <button
                                 key={t.value}
                                 onClick={() => setFeedbackType(t.value)}
-                                className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                                className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                                   feedbackType === t.value
                                     ? "border-primary bg-primary/10 text-primary"
                                     : "border-white/10 text-secondary hover:text-white hover:border-white/20"
@@ -628,11 +677,11 @@ export default function SettingsPage() {
             )}
 
             {activeSection === "delete" && (
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 <div>
                   <SectionHeading id="delete" />
                   <GlassCard className="border-red-500/30 bg-red-500/5">
-                    <div className="flex items-start gap-4">
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-500/15 text-red-400 text-xl">
                         ⚠️
                       </span>
@@ -646,10 +695,10 @@ export default function SettingsPage() {
                           <div className="rounded-lg border border-red-500/20 bg-red-500/5 p-3">
                             <p className="text-xs text-red-400 font-medium">What will be deleted:</p>
                             <ul className="mt-2 space-y-1 text-xs text-secondary">
-                              <li>• Your profile and account data</li>
-                              <li>• All uploaded resumes and analysis results</li>
-                              <li>• Achievements, badges, and project history</li>
-                              <li>• All settings and preferences</li>
+                              <li>Your profile and account data</li>
+                              <li>All uploaded resumes and analysis results</li>
+                              <li>Achievements, badges, and project history</li>
+                              <li>All settings and preferences</li>
                             </ul>
                           </div>
                           <button

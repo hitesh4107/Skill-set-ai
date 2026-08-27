@@ -8,7 +8,7 @@ export function useProjects() {
   const [error, setError] = useState<string | null>(null);
 
   const analyze = useCallback(
-    async (resumeText: string): Promise<RecommendedProjectsResult | null> => {
+    async (resumeText: string, targetRole?: string): Promise<RecommendedProjectsResult | null> => {
       if (!resumeText?.trim()) {
         setError("Paste your resume before getting project recommendations.");
         return null;
@@ -19,7 +19,7 @@ export function useProjects() {
       setResult(null);
 
       try {
-        const data = await projectsProvider.analyze(resumeText);
+        const data = await projectsProvider.analyze(resumeText, targetRole);
         setResult(data);
         return data;
       } catch (err) {

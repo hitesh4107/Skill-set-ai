@@ -17,7 +17,8 @@ export const analysisProvider = resolveProvider();
 
 export function analyzeResume(
   resumeText: string,
-  onProgress?: (progress: AnalysisProgress) => void
+  onProgress?: (progress: AnalysisProgress) => void,
+  targetRole?: string
 ): Promise<ResumeAnalysis> {
-  return analysisProvider.analyze(resumeText, onProgress);
+  return analysisProvider.analyze(resumeText, onProgress, targetRole);
 }

@@ -23,7 +23,7 @@ export function useResumeAnalysis() {
   }, []);
 
   const analyze = useCallback(
-    async (resumeText: string): Promise<ResumeAnalysis | null> => {
+    async (resumeText: string, targetRole?: string): Promise<ResumeAnalysis | null> => {
       if (!resumeText?.trim()) {
         setError("Paste your resume before running the analysis.");
         return null;
@@ -36,7 +36,7 @@ export function useResumeAnalysis() {
       setStage("reading");
 
       try {
-        const result = await analysisProvider.analyze(resumeText, handleProgress);
+        const result = await analysisProvider.analyze(resumeText, handleProgress, targetRole);
         setAnalysis(result);
         return result;
       } catch (err) {

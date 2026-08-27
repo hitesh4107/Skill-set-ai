@@ -23,7 +23,8 @@ export class MockAnalysisProvider implements AnalysisProvider {
 
   async analyze(
     resumeText: string,
-    onProgress?: (progress: AnalysisProgress) => void
+    onProgress?: (progress: AnalysisProgress) => void,
+    targetRole?: string
   ): Promise<ResumeAnalysis> {
     let current = 0;
     for (const step of STEPS) {
@@ -37,6 +38,6 @@ export class MockAnalysisProvider implements AnalysisProvider {
     onProgress?.({ progress: 100, stage: "complete" });
     await sleep(220);
 
-    return buildAnalysis(resumeText);
+    return buildAnalysis(resumeText, targetRole);
   }
 }

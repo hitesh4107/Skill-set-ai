@@ -1,97 +1,42 @@
+import {
+  savePDF,
+  saveParsedText,
+  getParsedText,
+  getAllMeta,
+  deletePDF,
+} from "./pdfStorage";
 import { formatBytes } from "./storageUtils";
 
-const METADATA_KEY = "skillsetai_resume_metadata";
-const TEXT_KEY = (uid) => `skillsetai_resume_text_${uid}`;
-
-const memoryStore = new Map();
-
-function readMetadata() {
-  try {
-    return JSON.parse(localStorage.getItem(METADATA_KEY) || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function writeMetadata(metadata) {
-  try {
-    localStorage.setItem(METADATA_KEY, JSON.stringify(metadata));
-  } catch {
-    // localStorage may be full; metadata persistence is best-effort.
-  }
-}
-
-function simulateProgress(onProgress) {
-  return new Promise((resolve) => {
-    let progress = 0;
-    const interval = setInterval(() => {
-      progress += Math.random() * 24 + 12;
-      if (progress >= 100) {
-        progress = 100;
-        clearInterval(interval);
-        resolve();
-      }
-      onProgress?.(Math.min(Math.round(progress), 100));
-    }, 60);
-  });
-}
-
 export async function saveResume(file, uid, onProgress) {
+  const meta = await savePDF(file, uid, onProgress);
   const url = URL.createObjectURL(file);
-  const id = `${uid || "anon"}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  const record = {
-    id,
-    name: file.name,
-    size: file.size,
-    sizeLabel: formatBytes(file.size),
-    type: file.type,
-    uploadedAt: new Date().toISOString(),
-  };
-
-  await simulateProgress(onProgress);
-
-  memoryStore.set(id, { ...record, file, url });
-  const metadata = readMetadata();
-  metadata.unshift(record);
-  writeMetadata(metadata);
-
-  return { ...record, url };
+  return { ...meta, url };
 }
 
 export async function saveResumeText(uid, text) {
   if (!uid) return;
-  try {
-    localStorage.setItem(TEXT_KEY(uid), text);
-  } catch {
-    // best-effort
+  const metas = await getAllMeta(uid);
+  const latest = metas[0];
+  if (latest) {
+    await saveParsedText(latest.id, text);
   }
 }
 
 export async function getResume(uid) {
   if (!uid) return null;
-  try {
-    const text = localStorage.getItem(TEXT_KEY(uid));
-    if (!text) return null;
-    const metadata = readMetadata().find((item) => item.id.startsWith(uid)) || null;
-    return { ...metadata, text };
-  } catch {
-    return null;
-  }
+  const metas = await getAllMeta(uid);
+  if (metas.length === 0) return null;
+  const latest = metas[0];
+  const text = await getParsedText(latest.id);
+  const url = await getPDFUrl(latest.id);
+  return { ...latest, text, url };
 }
 
 export async function removeResume(uid) {
   if (!uid) return;
-  const id = uid;
-  const record = memoryStore.get(id);
-  if (record?.url) {
-    URL.revokeObjectURL(record.url);
-  }
-  memoryStore.delete(id);
-  writeMetadata(readMetadata().filter((item) => item.id !== id && !item.id.startsWith(uid)));
-  try {
-    localStorage.removeItem(TEXT_KEY(uid));
-  } catch {
-    // best-effort
+  const metas = await getAllMeta(uid);
+  for (const m of metas) {
+    await deletePDF(m.id);
   }
 }
 

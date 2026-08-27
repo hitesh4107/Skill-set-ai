@@ -8,14 +8,15 @@ import ProjectFilters, { type FilterValue } from "./ProjectFilters";
 
 interface RecommendedProjectsProps {
   resumeText: string;
+  targetRole?: string;
 }
 
-export default function RecommendedProjects({ resumeText }: RecommendedProjectsProps) {
+export default function RecommendedProjects({ resumeText, targetRole }: RecommendedProjectsProps) {
   const { result, loading, error, provider, analyze } = useProjects();
   const [filter, setFilter] = useState<FilterValue>("all");
 
   const handleAnalyze = () => {
-    analyze(resumeText);
+    analyze(resumeText, targetRole);
   };
 
   const counts = useMemo(() => {

@@ -1,17 +1,5 @@
 import { useRef, useState } from "react";
-
-const MAX_SIZE = 10 * 1024 * 1024;
-
-function validateFile(file) {
-  if (!file) return { valid: false, error: "No file selected." };
-  if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-    return { valid: false, error: "Only PDF files are supported." };
-  }
-  if (file.size > MAX_SIZE) {
-    return { valid: false, error: "File exceeds the 10 MB size limit." };
-  }
-  return { valid: true, error: null };
-}
+import { validateFile } from "../../services/pdfStorage";
 
 export default function FileDropzone({ onFileSelected, disabled }) {
   const inputRef = useRef(null);

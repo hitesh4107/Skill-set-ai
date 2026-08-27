@@ -63,7 +63,7 @@ function computeScores(resumeText: string): ResumeScores {
   };
 }
 
-function buildAnalysis(resumeText: string): ResumeAnalysis {
+function buildAnalysis(resumeText: string, targetRole?: string): ResumeAnalysis {
   const baseStrengths: Array<[string, Priority]> = [
     ["Clear, well-structured work experience section", "high"],
     ["Strong project portfolio with measurable outcomes", "high"],
@@ -173,9 +173,11 @@ function buildAnalysis(resumeText: string): ResumeAnalysis {
 
   const scores = computeScores(resumeText);
 
+  const roleLabel = targetRole || "your target role";
+
   return {
     summary:
-      "Your resume shows a solid foundation with relevant experience and a working project portfolio. To increase placement readiness, sharpen the value proposition, quantify achievements, and align skills with in-demand keywords from target job descriptions.",
+      `Your resume shows a solid foundation with relevant experience and a working project portfolio. To increase placement readiness for ${roleLabel}, sharpen the value proposition, quantify achievements, and align skills with in-demand keywords from ${roleLabel} job descriptions.`,
     scores,
     strengths,
     weaknesses,
@@ -190,3 +192,5 @@ function buildAnalysis(resumeText: string): ResumeAnalysis {
 }
 
 export { buildAnalysis, KEYWORDS };
+
+export type { ResumeAnalysis as MockAnalysis };

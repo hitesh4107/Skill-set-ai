@@ -72,6 +72,7 @@ export interface AnalysisProvider {
   readonly label: string;
   analyze(
     resumeText: string,
-    onProgress?: (progress: AnalysisProgress) => void
+    onProgress?: (progress: AnalysisProgress) => void,
+    targetRole?: string
   ): Promise<ResumeAnalysis>;
 }

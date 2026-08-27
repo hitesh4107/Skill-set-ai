@@ -23,7 +23,8 @@ ${resumeText}
 """
 
 `;
-  const { duration } = context || {};
+  const { duration, targetRole } = context || {};
+  const roleContext = targetRole ? `\nThe user is targeting the role of "${targetRole}". Tailor all analysis, recommendations, skill gaps, and plans specifically for this role's requirements and tech stack.\n` : "";
 
   const prompts = {
     parseResume: `${base}Return a JSON object extracting structured data from the resume:
@@ -60,7 +61,7 @@ Use empty string or empty array when a field is missing.`,
 - "suggestion": string (how to fix it)
 - "priority": "high" | "medium" | "low"`,
 
-    projects: `${base}Return a single JSON object (no markdown) with this exact shape:
+    projects: `${base}${roleContext}Return a single JSON object (no markdown) with this exact shape:
 {
   "recommendedProjects": [
     {
@@ -77,7 +78,7 @@ Use empty string or empty array when a field is missing.`,
   ],
   "summary": string
 }
-Recommend 6-9 portfolio projects tailored to the resume, covering all three difficulty levels. Each project needs at least 3 skillsLearned, 2 techStack items, and a clear learningOutcome.`,
+Recommend 6-9 portfolio projects tailored to the resume and target role, covering all three difficulty levels. Each project needs at least 3 skillsLearned, 2 techStack items, and a clear learningOutcome.`,
 
     certifications: `${base}Return a JSON object with a single key "recommendedCertifications" which is an array of objects, each with:
 - "name": string
@@ -86,7 +87,7 @@ Recommend 6-9 portfolio projects tailored to the resume, covering all three diff
 - "relevance": string (why it's relevant to this candidate)
 - "url": string`,
 
-    roadmap: `${base}The user selected a ${duration}-day career roadmap. Return a single JSON object (no markdown) with this exact shape:
+    roadmap: `${base}${roleContext}The user selected a ${duration}-day career roadmap. Return a single JSON object (no markdown) with this exact shape:
 {
   "duration": number,
   "totalWeeks": number,
@@ -121,7 +122,7 @@ Generate one week per 7 days (${Math.ceil(duration / 7)} weeks). First week shou
 - "expectedAnswer": string
 - "preparationTip": string`,
 
-    fullAnalysis: `${base}Return a single JSON object (no markdown) with this exact shape:
+    fullAnalysis: `${base}${roleContext}Return a single JSON object (no markdown) with this exact shape:
 {
   "summary": "string (2-3 sentences overview)",
   "scores": {
@@ -140,7 +141,7 @@ Generate one week per 7 days (${Math.ceil(duration / 7)} weeks). First week shou
 }
 Return arrays with at least 5 items for strengths, weaknesses, and improvements.`,
 
-    skillGap: `${base}Return a single JSON object (no markdown) with this exact shape:
+    skillGap: `${base}${roleContext}Return a single JSON object (no markdown) with this exact shape:
 {
   "categories": [{ "id": string, "label": string, "color": string }],
   "skills": [{ "name": string, "category": string, "currentLevel": number 0-100, "industryLevel": number 0-100, "priority": "high" | "medium" | "low", "difficulty": "beginner" | "intermediate" | "advanced", "learningTime": string }],
@@ -148,7 +149,7 @@ Return arrays with at least 5 items for strengths, weaknesses, and improvements.
   "missingSkills": [{ "name": string, "category": string, "importance": "high" | "medium" | "low", "difficulty": "beginner" | "intermediate" | "advanced", "learningTime": string, "resources": [string] }],
   "summary": string
 }
-Compare skills found in the resume against current industry demand. Categories should be like "frontend", "backend", "devops", "data", "mobile", "testing". Include at least 12 skills and 4 missing skills.`,
+Compare skills found in the resume against the requirements for the target role. Categories should be like "frontend", "backend", "devops", "data", "mobile", "testing". Include at least 12 skills and 4 missing skills.`,
   };
 
   return prompts[type] || prompts.parseResume;
@@ -186,13 +187,13 @@ export const GeminiService = {
   parseResume: (resumeText) => generate("parseResume", resumeText),
   generateSummary: (resumeText) => generate("summary", resumeText),
   generateReadiness: (resumeText) => generate("readiness", resumeText),
-  generateSkillGap: (resumeText) => generate("skillGap", resumeText),
+  generateSkillGap: (resumeText, targetRole) => generate("skillGap", resumeText, { targetRole }),
   generateMissingSkills: (resumeText) => generate("missingSkills", resumeText),
   generateImprovements: (resumeText) => generate("improvements", resumeText),
-  generateProjects: (resumeText) => generate("projects", resumeText),
+  generateProjects: (resumeText, targetRole) => generate("projects", resumeText, { targetRole }),
   generateCertifications: (resumeText) => generate("certifications", resumeText),
-  generateRoadmap: (resumeText, duration) => generate("roadmap", resumeText, { duration }),
+  generateRoadmap: (resumeText, duration, targetRole) => generate("roadmap", resumeText, { duration, targetRole }),
   generateDSA: (resumeText) => generate("dsa", resumeText),
   generateInterviewQuestions: (resumeText) => generate("interviewQuestions", resumeText),
-  analyzeFull: (resumeText) => generate("fullAnalysis", resumeText),
+  analyzeFull: (resumeText, targetRole) => generate("fullAnalysis", resumeText, { targetRole }),
 };

@@ -8,7 +8,7 @@ export function useRoadmap() {
   const [error, setError] = useState<string | null>(null);
 
   const analyze = useCallback(
-    async (resumeText: string, duration: RoadmapDuration): Promise<RoadmapResult | null> => {
+    async (resumeText: string, duration: RoadmapDuration, targetRole?: string): Promise<RoadmapResult | null> => {
       if (!resumeText?.trim()) {
         setError("Paste your resume before generating a roadmap.");
         return null;
@@ -18,7 +18,7 @@ export function useRoadmap() {
       setError(null);
 
       try {
-        const data = await roadmapProvider.analyze(resumeText, duration);
+        const data = await roadmapProvider.analyze(resumeText, duration, targetRole);
         setResults((previous) => ({ ...previous, [duration]: data }));
         return data;
       } catch (err) {

@@ -52,7 +52,7 @@ function jitter(random: () => number, value: number) {
   return Math.min(Math.max(value + Math.round((random() - 0.5) * 10), 5), 98);
 }
 
-export function buildSkillGap(resumeText: string): SkillGapResult {
+export function buildSkillGap(resumeText: string, targetRole?: string): SkillGapResult {
   const random = seededRandom(resumeText || "skillsetai");
 
   const skills: SkillEntry[] = BASE_SKILLS.map((skill) => {
@@ -105,12 +105,14 @@ export function buildSkillGap(resumeText: string): SkillGapResult {
   const matched = skills.filter((skill) => skill.currentLevel >= 65).length;
   const ready = Math.round((matched / skills.length) * 100);
 
+  const roleLabel = targetRole || "your target role";
+
   return {
     categories: CATEGORIES,
     skills,
     radar,
     missingSkills,
-    summary: `Your profile covers ${matched} of ${skills.length} in-demand skills at a strong level (${ready}% coverage). The biggest opportunities are ${missingSkills
+    summary: `For ${roleLabel}, your profile covers ${matched} of ${skills.length} in-demand skills at a strong level (${ready}% coverage). The biggest opportunities are ${missingSkills
       .filter((skill) => skill.importance === "high")
       .slice(0, 3)
       .map((skill) => skill.name)

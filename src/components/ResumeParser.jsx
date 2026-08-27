@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useGemini } from "../hooks/useGemini";
 import { isGeminiConfigured } from "../config/ai";
 import { extractTextFromPdf, preloadPdfParser } from "../services/fileParser";
-
-const MAX_PDF_SIZE = 10 * 1024 * 1024;
+import { validateFile } from "../services/pdfStorage";
 
 export default function ResumeParser({ resumeText, onResumeTextChange }) {
   const { loading, error, data, execute } = useGemini();
@@ -28,12 +27,9 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
 
     if (!file) return;
 
-    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-      setPdfError("Only PDF files are supported.");
-      return;
-    }
-    if (file.size > MAX_PDF_SIZE) {
-      setPdfError("File exceeds the 10 MB size limit.");
+    const validation = validateFile(file);
+    if (!validation.valid) {
+      setPdfError(validation.error);
       return;
     }
 

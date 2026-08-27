@@ -8,9 +8,10 @@ import RoadmapTimeline from "./RoadmapTimeline";
 
 interface RoadmapProps {
   resumeText: string;
+  targetRole?: string;
 }
 
-export default function Roadmap({ resumeText }: RoadmapProps) {
+export default function Roadmap({ resumeText, targetRole }: RoadmapProps) {
   const { results, loading, error, provider, analyze } = useRoadmap();
   const [duration, setDuration] = useState<RoadmapDuration>(30);
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
@@ -19,8 +20,8 @@ export default function Roadmap({ resumeText }: RoadmapProps) {
 
   useEffect(() => {
     if (!resumeText.trim() || results[duration]) return;
-    analyze(resumeText, duration);
-  }, [resumeText, duration, results, analyze]);
+    analyze(resumeText, duration, targetRole);
+  }, [resumeText, duration, results, analyze, targetRole]);
 
   const handleChangeDuration = (next: RoadmapDuration) => {
     setDuration(next);
@@ -82,7 +83,7 @@ export default function Roadmap({ resumeText }: RoadmapProps) {
                 {allExpanded ? "Collapse all" : "Expand all"}
               </button>
               <button
-                onClick={() => analyze(resumeText, duration)}
+                onClick={() => analyze(resumeText, duration, targetRole)}
                 disabled={loading}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
               >

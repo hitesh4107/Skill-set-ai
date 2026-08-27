@@ -21,5 +21,5 @@ export interface RecommendedProjectsResult {
 export interface ProjectsProvider {
   readonly id: string;
   readonly label: string;
-  analyze(resumeText: string): Promise<RecommendedProjectsResult>;
+  analyze(resumeText: string, targetRole?: string): Promise<RecommendedProjectsResult>;
 }

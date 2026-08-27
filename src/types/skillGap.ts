@@ -45,5 +45,5 @@ export interface SkillGapResult {
 export interface SkillGapProvider {
   readonly id: string;
   readonly label: string;
-  analyze(resumeText: string): Promise<SkillGapResult>;
+  analyze(resumeText: string, targetRole?: string): Promise<SkillGapResult>;
 }

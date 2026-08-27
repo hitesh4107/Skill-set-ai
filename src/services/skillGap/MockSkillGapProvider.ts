@@ -9,8 +9,8 @@ export class MockSkillGapProvider implements SkillGapProvider {
   readonly id = "mock";
   readonly label = "Simulated AI";
 
-  async analyze(resumeText: string): Promise<SkillGapResult> {
+  async analyze(resumeText: string, targetRole?: string): Promise<SkillGapResult> {
     await sleep(650);
-    return buildSkillGap(resumeText);
+    return buildSkillGap(resumeText, targetRole);
   }
 }

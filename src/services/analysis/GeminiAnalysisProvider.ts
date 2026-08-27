@@ -143,13 +143,14 @@ export class GeminiAnalysisProvider implements AnalysisProvider {
 
   async analyze(
     resumeText: string,
-    onProgress?: (progress: AnalysisProgress) => void
+    onProgress?: (progress: AnalysisProgress) => void,
+    targetRole?: string
   ): Promise<ResumeAnalysis> {
     for (const [progress, stage] of STAGES) {
       onProgress?.({ progress, stage });
     }
 
-    const raw = await GeminiService.analyzeFull(resumeText);
+    const raw = await GeminiService.analyzeFull(resumeText, targetRole);
 
     onProgress?.({ progress: 100, stage: "complete" });
     return normalizeAnalysis(raw);

@@ -55,8 +55,8 @@ export class GeminiProjectsProvider implements ProjectsProvider {
   readonly id = "gemini";
   readonly label = "Gemini AI";
 
-  async analyze(resumeText: string): Promise<RecommendedProjectsResult> {
-    const raw = await GeminiService.generateProjects(resumeText);
+  async analyze(resumeText: string, targetRole?: string): Promise<RecommendedProjectsResult> {
+    const raw = await GeminiService.generateProjects(resumeText, targetRole);
     return normalizeResult(raw);
   }
 }

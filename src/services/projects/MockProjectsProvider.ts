@@ -9,9 +9,9 @@ export class MockProjectsProvider implements ProjectsProvider {
   readonly id = "mock";
   readonly label = "Simulated AI";
 
-  async analyze(resumeText: string): Promise<RecommendedProjectsResult> {
+  async analyze(resumeText: string, targetRole?: string): Promise<RecommendedProjectsResult> {
     await sleep(500);
-    const projects = buildRecommendedProjects(resumeText);
+    const projects = buildRecommendedProjects(resumeText, targetRole);
     return {
       projects,
       summary: `Here are ${projects.length} portfolio projects tailored to your resume, ordered by how well they reinforce the skills recruiters care about.`,

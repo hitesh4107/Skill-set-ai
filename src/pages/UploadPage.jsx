@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import DashboardHeader from "../components/DashboardHeader";
@@ -6,9 +6,13 @@ import FileDropzone from "../components/upload/FileDropzone";
 import UploadProgress from "../components/upload/UploadProgress";
 import FileInfoCard from "../components/upload/FileInfoCard";
 import SuccessAnimation from "../components/upload/SuccessAnimation";
+import JobRoleSelector from "../components/JobRoleSelector";
 import { SkeletonCard } from "../components/Skeleton";
 import { saveResume, saveResumeText } from "../services/resumeStorage";
 import { extractTextFromPdf, preloadPdfParser } from "../services/fileParser";
+import { getPDFUrl } from "../services/pdfStorage";
+
+const TARGET_ROLE_KEY = "skillsetai:targetRole";
 
 const STAGES = {
   idle: "idle",
@@ -33,6 +37,14 @@ export default function UploadPage() {
   const [file, setFile] = useState(null);
   const [selectedFile, setSelectedFile] = useState(null);
   const [error, setError] = useState(null);
+  const [extractionProgress, setExtractionProgress] = useState(0);
+  const [targetRole, setTargetRole] = useState(() => {
+    try { return localStorage.getItem(TARGET_ROLE_KEY) || ""; } catch { return ""; }
+  });
+
+  useEffect(() => {
+    preloadPdfParser().catch(() => {});
+  }, []);
 
   const uploadFile = async (selected) => {
     setError(null);
@@ -65,10 +77,11 @@ export default function UploadPage() {
 
   const handleAnalyze = async () => {
     setStage(STAGES.analyzing);
+    setExtractionProgress(0);
     setError(null);
     try {
       const resumeText = await withMinDuration(
-        extractTextFromPdf(selectedFile),
+        extractTextFromPdf(selectedFile, file?.id, setExtractionProgress),
         200
       );
       if (user?.uid) {
@@ -78,16 +91,36 @@ export default function UploadPage() {
           // Persistence is best-effort; analysis still proceeds.
         }
       }
-      navigate("/app", { state: { resumeText } });
+      try { localStorage.setItem(TARGET_ROLE_KEY, targetRole); } catch {}
+      navigate("/app", { state: { resumeText, targetRole } });
     } catch {
       setError("Could not read the PDF. Please try a different file.");
       setStage(STAGES.ready);
     }
   };
 
+  const handlePreview = async () => {
+    if (!file?.id) return;
+    const url = await getPDFUrl(file.id);
+    if (url) window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  const handleDownload = async () => {
+    if (!file?.id) return;
+    const url = await getPDFUrl(file.id);
+    if (!url) return;
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file.name || "resume.pdf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
   const handleReset = () => {
     setStage(STAGES.idle);
     setProgress(0);
+    setExtractionProgress(0);
     setFile(null);
     setSelectedFile(null);
     setError(null);
@@ -124,6 +157,28 @@ export default function UploadPage() {
                 <FileInfoCard file={file} />
                 <div className="flex flex-col sm:flex-row gap-3">
                   <button
+                    onClick={handlePreview}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-secondary hover:text-white hover:border-white/20 transition-colors"
+                  >
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    Preview PDF
+                  </button>
+                  <button
+                    onClick={handleDownload}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-secondary hover:text-white hover:border-white/20 transition-colors"
+                  >
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Download
+                  </button>
+                </div>
+                <JobRoleSelector value={targetRole} onChange={setTargetRole} />
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button
                     onClick={handleAnalyze}
                     className="flex-1 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-hover transition-colors"
                   >
@@ -147,8 +202,20 @@ export default function UploadPage() {
               <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-border border-t-primary" />
               <p className="mt-4 text-sm font-medium text-white">Preparing your analysis</p>
               <p className="mt-1 text-xs text-secondary">
-                Reading {selectedFile?.name || "your resume"} and extracting content...
+                {extractionProgress < 45
+                  ? "Loading PDF parser..."
+                  : extractionProgress < 100
+                    ? `Extracting text from ${selectedFile?.name || "your resume"}...`
+                    : "Almost done..."}
               </p>
+              <div className="mt-4 mx-auto max-w-xs">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-primary to-primary-hover transition-all duration-300 ease-out"
+                    style={{ width: `${extractionProgress}%` }}
+                  />
+                </div>
+              </div>
             </div>
             <SkeletonCard lines={5} />
           </div>

@@ -5,7 +5,7 @@ const appLinks = [
   { label: "Dashboard", to: "/app" },
   { label: "Certifications", to: "/certifications" },
   { label: "Interview Prep", to: "/interview-prep" },
-  { label: "AI Assistant", to: "/chat" },
+  { label: "LeetCode", to: "/leetcode" },
   { label: "Profile", to: "/profile" },
   { label: "Settings", to: "/settings" },
 ];

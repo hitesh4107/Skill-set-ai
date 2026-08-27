@@ -121,8 +121,8 @@ export class GeminiRoadmapProvider implements RoadmapProvider {
   readonly id = "gemini";
   readonly label = "Gemini AI";
 
-  async analyze(resumeText: string, duration: RoadmapDuration): Promise<RoadmapResult> {
-    const raw = await GeminiService.generateRoadmap(resumeText, duration);
+  async analyze(resumeText: string, duration: RoadmapDuration, targetRole?: string): Promise<RoadmapResult> {
+    const raw = await GeminiService.generateRoadmap(resumeText, duration, targetRole);
     return normalizeRoadmap(raw, duration);
   }
 }
