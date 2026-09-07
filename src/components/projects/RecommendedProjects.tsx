@@ -45,7 +45,7 @@ export default function RecommendedProjects({ resumeText, targetRole }: Recommen
             <FolderIcon className="h-6 w-6" />
           </span>
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white">Recommended Projects</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-ink">Recommended Projects</h2>
             <p className="text-sm text-secondary">
               Portfolio projects tailored to your resume.
             </p>
@@ -73,9 +73,9 @@ export default function RecommendedProjects({ resumeText, targetRole }: Recommen
 
       {loading && (
         <GlassCard className="flex items-center gap-4 p-6">
-          <div className="h-10 w-10 shrink-0 animate-spin rounded-full border-2 border-white/20 border-t-primary" />
+          <div className="h-10 w-10 shrink-0 animate-spin rounded-full border-2 border-edge-strong border-t-primary" />
           <div>
-            <p className="text-sm font-semibold text-white">Finding projects for you...</p>
+            <p className="text-sm font-semibold text-ink">Finding projects for you...</p>
             <p className="mt-0.5 text-xs text-secondary">
               Matching portfolio ideas to the skills in your resume.
             </p>
@@ -93,7 +93,7 @@ export default function RecommendedProjects({ resumeText, targetRole }: Recommen
       {!loading && result && (
         <div className="space-y-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-xl text-sm leading-relaxed text-zinc-200">{result.summary}</p>
+            <p className="max-w-xl text-sm leading-relaxed text-ink">{result.summary}</p>
             <ProjectFilters
               value={filter}
               onChange={setFilter}
@@ -116,11 +116,11 @@ export default function RecommendedProjects({ resumeText, targetRole }: Recommen
       )}
 
       {!loading && !result && !error && (
-        <GlassCard className="border-2 border-dashed border-white/10 p-10 text-center">
+        <GlassCard className="border-2 border-dashed border-edge p-10 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <FolderIcon className="h-6 w-6" />
           </div>
-          <h3 className="mt-4 text-base font-semibold text-white">Build your portfolio with purpose</h3>
+          <h3 className="mt-4 text-base font-semibold text-ink">Build your portfolio with purpose</h3>
           <p className="mx-auto mt-1.5 max-w-md text-sm text-secondary">
             Get project ideas ranked by difficulty with time estimates, skills learned, tech
             stacks, and GitHub-ready templates.

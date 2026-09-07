@@ -84,7 +84,7 @@ export default function InterviewPrep() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search questions, topics, tags..."
-              className="w-full rounded-xl border border-white/10 bg-white/5 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-secondary focus:border-primary/50 focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              className="w-full rounded-xl border border-edge bg-surface py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-secondary focus:border-primary/50 focus:ring-2 focus:ring-primary/20 focus:outline-none"
             />
           </div>
 
@@ -96,7 +96,7 @@ export default function InterviewPrep() {
                 className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                   difficulty === item
                     ? "border-primary bg-primary/15 text-primary"
-                    : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                    : "border-edge bg-surface text-secondary hover:text-ink"
                 }`}
               >
                 {item}
@@ -110,7 +110,7 @@ export default function InterviewPrep() {
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
               bookmarksOnly
                 ? "border-primary bg-primary/15 text-primary"
-                : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                : "border-edge bg-surface text-secondary hover:text-ink"
             }`}
           >
             {bookmarksOnly ? (
@@ -119,7 +119,7 @@ export default function InterviewPrep() {
               <BookmarkIcon className="h-3.5 w-3.5" />
             )}
             Bookmarks
-            <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] tabular-nums">
+            <span className="rounded-full bg-surface-strong px-1.5 py-0.5 text-[10px] tabular-nums">
               {bookmarks.length}
             </span>
           </button>
@@ -142,7 +142,7 @@ export default function InterviewPrep() {
           className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
             category === "All"
               ? "border-primary bg-primary/15 text-primary"
-              : "border-white/10 bg-white/5 text-secondary hover:text-white"
+              : "border-edge bg-surface text-secondary hover:text-ink"
           }`}
         >
           All
@@ -160,7 +160,7 @@ export default function InterviewPrep() {
               className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 active
                   ? "border-primary bg-primary/15 text-primary"
-                  : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                  : "border-edge bg-surface text-secondary hover:text-ink"
               }`}
             >
               {CATEGORY_LABELS[item]}

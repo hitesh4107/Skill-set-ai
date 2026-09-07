@@ -24,7 +24,7 @@ export default function ChatBubble({ message, streaming = false, onStreamDone }:
               {message.content}
             </p>
           </div>
-          <span className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm font-bold text-white">
+          <span className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-strong text-sm font-bold text-ink">
             {message.content.charAt(0).toUpperCase() || "U"}
           </span>
         </div>
@@ -39,7 +39,7 @@ export default function ChatBubble({ message, streaming = false, onStreamDone }:
           <span className="text-[11px] font-black">S</span>
         </span>
         <div>
-          <div className="rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 px-4 py-3">
+          <div className="rounded-2xl rounded-tl-sm border border-edge bg-surface px-4 py-3">
             {streaming ? (
               <TypewriterText text={message.content} onDone={onStreamDone} />
             ) : (

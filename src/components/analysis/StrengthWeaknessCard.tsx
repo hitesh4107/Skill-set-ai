@@ -10,7 +10,7 @@ function ImpactBadge({ impact }: { impact: "high" | "medium" | "low" }) {
   const styles = {
     high: "bg-red-500/15 text-red-400 border-red-500/30",
     medium: "bg-amber-500/15 text-amber-400 border-amber-500/30",
-    low: "bg-zinc-500/15 text-zinc-400 border-zinc-500/30",
+    low: "bg-zinc-500/15 text-secondary border-zinc-500/30",
   } as const;
 
   return (
@@ -43,7 +43,7 @@ export default function StrengthWeaknessCard({
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
+          <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-green-500/15 text-green-400">
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
@@ -65,7 +65,7 @@ export default function StrengthWeaknessCard({
         </div>
 
         <div>
-          <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
+          <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500/15 text-amber-400">
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />

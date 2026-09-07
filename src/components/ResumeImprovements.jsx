@@ -25,7 +25,7 @@ export default function ResumeImprovements({ resumeText }) {
           {data.improvements.map((item, i) => (
             <div key={i} className="rounded-xl border border-border bg-card p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-semibold text-sm text-white">{item.section}</span>
+                <span className="font-semibold text-sm text-ink">{item.section}</span>
                 <span className={`text-xs font-medium px-2 py-0.5 rounded ${
                   item.priority === "high" ? "bg-red-500/20 text-red-400" :
                   item.priority === "medium" ? "bg-amber-500/20 text-amber-400" :

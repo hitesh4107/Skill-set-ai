@@ -4,7 +4,7 @@ export default function UploadProgress({ progress, fileName }) {
   return (
     <div className="rounded-xl border border-border bg-card p-6">
       <div className="flex items-center justify-between mb-1">
-        <span className="text-sm font-medium text-white">
+        <span className="text-sm font-medium text-ink">
           {isDone ? "Finalizing" : "Uploading"}
         </span>
         <span className="text-sm font-semibold text-primary">{progress}%</span>

@@ -159,12 +159,12 @@ export default function LeetCodePage() {
   const faqCount = useMemo(() => PROBLEMS.filter((p) => p.frequentlyAsked).length, []);
 
   return (
-    <div className="dashboard-bg min-h-screen text-white">
+    <div className="dashboard-bg min-h-screen text-ink">
       <DashboardHeader />
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-10">
         {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-10">
+        <section className="relative overflow-hidden rounded-3xl border border-edge bg-surface p-6 sm:p-10">
           <div className="pointer-events-none absolute inset-0 opacity-60" style={{ background: "radial-gradient(30rem 16rem at 90% -20%, rgba(234,179,8,0.18), transparent 60%), radial-gradient(26rem 14rem at 0% 110%, rgba(99,102,241,0.12), transparent 60%)" }} />
           <div className="relative">
             <div className="flex items-center gap-4">
@@ -179,15 +179,15 @@ export default function LeetCodePage() {
               </div>
             </div>
             <div className="mt-4 sm:mt-6 flex flex-wrap gap-2 sm:gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-medium text-zinc-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-medium text-ink">
                 <span className="h-2 w-2 rounded-full bg-amber-400" />
                 {PROBLEMS.length} problems
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-medium text-zinc-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-medium text-ink">
                 <span className="h-2 w-2 rounded-full bg-rose-400" />
                 {faqCount} frequently asked
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-medium text-zinc-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-medium text-ink">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
                 {solved.size} solved
               </span>
@@ -206,7 +206,7 @@ export default function LeetCodePage() {
                 onChange={(e) => setUsername(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleFetchAndSync()}
                 placeholder="Enter username"
-                className="flex-1 min-w-0 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-primary focus:outline-none"
+                className="flex-1 min-w-0 rounded-lg border border-edge bg-surface px-3 py-2 text-sm text-ink placeholder:text-secondary focus:border-primary focus:outline-none"
               />
               <button
                 onClick={handleFetchAndSync}
@@ -226,23 +226,23 @@ export default function LeetCodePage() {
                   <p className="text-xs text-secondary">Ranking: {stats.ranking}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-center text-xs">
-                  <div className="rounded-lg border border-white/10 bg-white/5 p-2">
+                  <div className="rounded-lg border border-edge bg-surface p-2">
                     <p className="text-base sm:text-lg font-bold text-amber-400">{stats.totalSolved}</p>
                     <p className="text-secondary">Total Solved</p>
                   </div>
-                  <div className="rounded-lg border border-white/10 bg-white/5 p-2">
+                  <div className="rounded-lg border border-edge bg-surface p-2">
                     <p className="text-base sm:text-lg font-bold text-sky-400">{stats.streak}</p>
                     <p className="text-secondary">Active Days</p>
                   </div>
-                  <div className="rounded-lg border border-white/10 bg-white/5 p-2">
+                  <div className="rounded-lg border border-edge bg-surface p-2">
                     <p className="text-base sm:text-lg font-bold text-emerald-400">{stats.easySolved}</p>
                     <p className="text-secondary">Easy</p>
                   </div>
-                  <div className="rounded-lg border border-white/10 bg-white/5 p-2">
+                  <div className="rounded-lg border border-edge bg-surface p-2">
                     <p className="text-base sm:text-lg font-bold text-amber-400">{stats.mediumSolved}</p>
                     <p className="text-secondary">Medium</p>
                   </div>
-                  <div className="rounded-lg border border-white/10 bg-white/5 p-2">
+                  <div className="rounded-lg border border-edge bg-surface p-2">
                     <p className="text-base sm:text-lg font-bold text-red-400">{stats.hardSolved}</p>
                     <p className="text-secondary">Hard</p>
                   </div>
@@ -267,24 +267,24 @@ export default function LeetCodePage() {
               ].map((bar) => (
                 <div key={bar.label} className="space-y-1.5">
                   <div className="flex justify-between text-xs">
-                    <span className="text-zinc-300">{bar.label}</span>
+                    <span className="text-ink">{bar.label}</span>
                     <span className="text-secondary">{bar.solvedCount}/{bar.total}</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                  <div className="h-2 overflow-hidden rounded-full bg-surface-strong">
                     <div className={`h-full rounded-full ${bar.color} transition-all duration-500`} style={{ width: bar.total > 0 ? `${(bar.solvedCount / bar.total) * 100}%` : "0%" }} />
                   </div>
                 </div>
               ))}
             </div>
-            <div className="pt-4 border-t border-white/10">
+            <div className="pt-4 border-t border-edge">
               <h3 className="text-sm font-medium text-secondary mb-3">By Topic</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs">
                 {TOPICS.slice(1).map((topic) => {
                   const topicProblems = PROBLEMS.filter((p) => p.topic === topic);
                   const topicSolved = topicProblems.filter((p) => solved.has(p.id)).length;
                   return (
-                    <button key={topic} onClick={() => setTopicFilter(topic)} className={`rounded-lg border p-2 text-left transition-colors ${topicFilter === topic ? "border-primary/50 bg-primary/10" : "border-white/10 bg-white/5 hover:bg-white/10"}`}>
-                      <p className="font-medium text-zinc-200 truncate">{topic}</p>
+                    <button key={topic} onClick={() => setTopicFilter(topic)} className={`rounded-lg border p-2 text-left transition-colors ${topicFilter === topic ? "border-primary/50 bg-primary/10" : "border-edge bg-surface hover:bg-surface-strong"}`}>
+                      <p className="font-medium text-ink truncate">{topic}</p>
                       <p className="text-secondary">{topicSolved}/{topicProblems.length}</p>
                     </button>
                   );
@@ -298,15 +298,15 @@ export default function LeetCodePage() {
         <section className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <SearchIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary" />
-            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search problems..." className="w-full rounded-lg border border-white/10 bg-white/5 pl-9 pr-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-primary focus:outline-none" />
+            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search problems..." className="w-full rounded-lg border border-edge bg-surface pl-9 pr-3 py-2 text-sm text-ink placeholder:text-secondary focus:border-primary focus:outline-none" />
           </div>
-          <select value={topicFilter} onChange={(e) => setTopicFilter(e.target.value)} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white focus:border-primary focus:outline-none">
+          <select value={topicFilter} onChange={(e) => setTopicFilter(e.target.value)} className="rounded-lg border border-edge bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none">
             {TOPICS.map((t) => <option key={t} value={t} className="bg-zinc-900">{t}</option>)}
           </select>
-          <select value={diffFilter} onChange={(e) => setDiffFilter(e.target.value)} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white focus:border-primary focus:outline-none">
+          <select value={diffFilter} onChange={(e) => setDiffFilter(e.target.value)} className="rounded-lg border border-edge bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none">
             {DIFFICULTIES.map((d) => <option key={d} value={d} className="bg-zinc-900">{d}</option>)}
           </select>
-          <button onClick={() => setFaqOnly((v) => !v)} className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${faqOnly ? "border-rose-400/50 bg-rose-400/10 text-rose-400" : "border-white/10 bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-zinc-200"}`}>
+          <button onClick={() => setFaqOnly((v) => !v)} className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${faqOnly ? "border-rose-400/50 bg-rose-400/10 text-rose-400" : "border-edge bg-surface text-secondary hover:bg-surface-strong hover:text-ink"}`}>
             Frequently Asked
           </button>
         </section>
@@ -318,12 +318,12 @@ export default function LeetCodePage() {
         <section className="space-y-2">
           {filtered.length === 0 && <p className="text-center text-sm text-secondary py-10">No problems match your filters.</p>}
           {filtered.map((problem) => (
-            <div key={problem.id} className={`flex items-center gap-2 sm:gap-3 rounded-xl border px-3 sm:px-4 py-2.5 sm:py-3 transition-colors ${solved.has(problem.id) ? "border-emerald-500/30 bg-emerald-500/5" : "border-white/10 bg-white/5 hover:bg-white/10"}`}>
-              <button onClick={() => toggleSolved(problem.id)} className={`flex h-5 w-5 sm:h-6 sm:w-6 shrink-0 items-center justify-center rounded-md border transition-colors ${solved.has(problem.id) ? "border-emerald-400 bg-emerald-400 text-zinc-900" : "border-white/20 text-transparent hover:border-white/40"}`}>
+            <div key={problem.id} className={`flex items-center gap-2 sm:gap-3 rounded-xl border px-3 sm:px-4 py-2.5 sm:py-3 transition-colors ${solved.has(problem.id) ? "border-emerald-500/30 bg-emerald-500/5" : "border-edge bg-surface hover:bg-surface-strong"}`}>
+              <button onClick={() => toggleSolved(problem.id)} className={`flex h-5 w-5 sm:h-6 sm:w-6 shrink-0 items-center justify-center rounded-md border transition-colors ${solved.has(problem.id) ? "border-emerald-400 bg-emerald-400 text-zinc-900" : "border-edge-strong text-transparent hover:border-edge-strong"}`}>
                 <CheckIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               </button>
 
-              <a href={problem.url} target="_blank" rel="noopener noreferrer" className="flex-1 min-w-0 text-xs sm:text-sm font-medium text-zinc-100 hover:text-primary transition-colors truncate">
+              <a href={problem.url} target="_blank" rel="noopener noreferrer" className="flex-1 min-w-0 text-xs sm:text-sm font-medium text-ink hover:text-primary transition-colors truncate">
                 {problem.title}
               </a>
 

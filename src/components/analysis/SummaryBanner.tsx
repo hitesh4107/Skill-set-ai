@@ -32,7 +32,7 @@ export default function SummaryBanner({ summary, generatedAt }: SummaryBannerPro
           {icon}
         </span>
         <div className="min-w-0">
-          <h3 className="text-base font-semibold text-white">AI Resume Summary</h3>
+          <h3 className="text-base font-semibold text-ink">AI Resume Summary</h3>
           <p className="mt-2 text-sm leading-relaxed text-secondary">{summary}</p>
           {date && (
             <p className="mt-3 text-[11px] uppercase tracking-wide text-secondary">

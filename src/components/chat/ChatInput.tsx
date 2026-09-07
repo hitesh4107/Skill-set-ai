@@ -27,7 +27,7 @@ export default function ChatInput({ onSend, disabled = false }: ChatInputProps) 
 
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <div className="flex items-end gap-2 rounded-2xl border border-white/10 bg-white/5 p-2 transition-colors focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/20">
+      <div className="flex items-end gap-2 rounded-2xl border border-edge bg-surface p-2 transition-colors focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/20">
         <textarea
           ref={textareaRef}
           rows={1}
@@ -40,7 +40,7 @@ export default function ChatInput({ onSend, disabled = false }: ChatInputProps) 
             }
           }}
           placeholder="Ask about resumes, interviews, DSA, projects..."
-          className="max-h-40 flex-1 resize-none bg-transparent px-3 py-2.5 text-sm text-white placeholder:text-secondary focus:outline-none"
+          className="max-h-40 flex-1 resize-none bg-transparent px-3 py-2.5 text-sm text-ink placeholder:text-secondary focus:outline-none"
         />
         <button
           onClick={handleSubmit}

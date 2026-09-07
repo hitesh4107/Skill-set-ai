@@ -102,7 +102,7 @@ export async function savePDF(file, uid, onProgress) {
   onProgress?.(80);
 
   const metaStore = await tx(STORE_META, "readwrite");
-  await promisify(metaStore.put(meta));
+  await promisify(metaStore.put({ ...meta, synced: false }));
   onProgress?.(100);
 
   return meta;
@@ -144,6 +144,18 @@ export async function getMeta(id) {
   if (!id) return null;
   const store = await tx(STORE_META);
   return promisify(store.get(id));
+}
+
+export async function updateMeta(id, patch) {
+  if (!id) return;
+  const store = await tx(STORE_META, "readwrite");
+  const existing = await promisify(store.get(id));
+  await promisify(store.put({ ...existing, ...patch, id }));
+}
+
+export async function getUnsyncedMeta(uid) {
+  const all = await getAllMeta(uid);
+  return all.filter((m) => !m.synced);
 }
 
 export async function getAllMeta(uid) {

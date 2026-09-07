@@ -19,7 +19,7 @@ export default function Hero() {
           AI-Powered Career Acceleration
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1]">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-ink leading-[1.1]">
           Transform Your{" "}
           <span className="bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent">
             Resume
@@ -41,7 +41,7 @@ export default function Hero() {
           </Link>
           <a
             href="#how-it-works"
-            className="rounded-xl border border-border px-8 py-3.5 text-base font-medium text-secondary hover:text-white hover:border-white/20 transition-all w-full sm:w-auto"
+            className="rounded-xl border border-border px-8 py-3.5 text-base font-medium text-secondary hover:text-ink hover:border-edge-strong transition-all w-full sm:w-auto"
           >
             How It Works
           </a>
@@ -58,18 +58,18 @@ export default function Hero() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
               <div className="space-y-3">
                 <div className="h-3 w-20 rounded bg-primary/20" />
-                <div className="h-2 w-32 rounded bg-white/10" />
-                <div className="h-2 w-24 rounded bg-white/10" />
+                <div className="h-2 w-32 rounded bg-surface-strong" />
+                <div className="h-2 w-24 rounded bg-surface-strong" />
               </div>
               <div className="space-y-3">
                 <div className="h-3 w-16 rounded bg-primary/20" />
-                <div className="h-2 w-28 rounded bg-white/10" />
-                <div className="h-2 w-20 rounded bg-white/10" />
+                <div className="h-2 w-28 rounded bg-surface-strong" />
+                <div className="h-2 w-20 rounded bg-surface-strong" />
               </div>
               <div className="space-y-3">
                 <div className="h-3 w-24 rounded bg-primary/20" />
-                <div className="h-2 w-36 rounded bg-white/10" />
-                <div className="h-2 w-28 rounded bg-white/10" />
+                <div className="h-2 w-36 rounded bg-surface-strong" />
+                <div className="h-2 w-28 rounded bg-surface-strong" />
               </div>
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function Hero() {
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl mx-auto">
           {stats.map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className="text-2xl font-bold text-white">{stat.value}</div>
+              <div className="text-2xl font-bold text-ink">{stat.value}</div>
               <div className="text-sm text-secondary mt-1">{stat.label}</div>
             </div>
           ))}

@@ -15,7 +15,7 @@ export default function InterviewPrepWidget({ prep }: InterviewPrepWidgetProps) 
       footer={
         <div className="flex items-center justify-between">
           <span className="text-[11px] text-secondary">Total questions answered</span>
-          <span className="text-sm font-semibold text-white tabular-nums">
+          <span className="text-sm font-semibold text-ink tabular-nums">
             {prep.reduce((sum, item) => sum + item.done, 0)} /{" "}
             {prep.reduce((sum, item) => sum + item.total, 0)}
           </span>
@@ -26,12 +26,12 @@ export default function InterviewPrepWidget({ prep }: InterviewPrepWidgetProps) 
         {prep.map((item) => (
           <li key={item.category}>
             <div className="mb-1.5 flex items-center justify-between text-sm">
-              <span className="font-medium text-white">{item.category}</span>
+              <span className="font-medium text-ink">{item.category}</span>
               <span className="text-xs text-secondary tabular-nums">
                 {item.done}/{item.total}
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-surface-strong">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-primary to-primary-hover"
                 style={{ width: `${item.progress}%`, transition: "width 0.8s ease-out" }}

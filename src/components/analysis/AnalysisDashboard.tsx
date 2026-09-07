@@ -150,7 +150,7 @@ export default function AnalysisDashboard({ resumeText }: AnalysisDashboardProps
               />
             </svg>
           </div>
-          <h3 className="mt-5 text-lg font-semibold text-white">Ready to analyze your resume</h3>
+          <h3 className="mt-5 text-lg font-semibold text-ink">Ready to analyze your resume</h3>
           <p className="mx-auto mt-2 max-w-md text-sm text-secondary">
             Click <span className="font-medium text-primary">Analyze Resume</span> to run the AI
             analysis and unlock your scores, skills, improvements, and industry readiness.

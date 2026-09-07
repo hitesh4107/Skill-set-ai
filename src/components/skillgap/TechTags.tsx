@@ -14,7 +14,7 @@ export default function TechTags({ skills }: TechTagsProps) {
           <span
             key={skill.name}
             title={`Current ${skill.currentLevel}% · Industry ${skill.industryLevel}%`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-white/25"
+            className="inline-flex items-center gap-1.5 rounded-full border border-edge bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-edge-strong"
           >
             <span
               className="h-1.5 w-1.5 rounded-full"

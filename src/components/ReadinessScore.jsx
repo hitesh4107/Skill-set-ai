@@ -33,7 +33,7 @@ export default function ReadinessScore({ resumeText }) {
               {Object.entries(data.breakdown).map(([key, val]) => (
                 <div key={key} className="rounded-lg border border-border p-3">
                   <div className="text-xs font-medium text-secondary uppercase mb-1">{key}</div>
-                  <div className="text-lg font-bold text-white">{val}/25</div>
+                  <div className="text-lg font-bold text-ink">{val}/25</div>
                   <div className="text-xs text-secondary mt-1">{val.note}</div>
                 </div>
               ))}
@@ -41,7 +41,7 @@ export default function ReadinessScore({ resumeText }) {
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <h4 className="text-sm font-semibold text-white mb-2">Strengths</h4>
+              <h4 className="text-sm font-semibold text-ink mb-2">Strengths</h4>
               <ul className="space-y-1">
                 {data.strengths?.map((s, i) => (
                   <li key={i} className="text-sm text-secondary flex items-start gap-2">
@@ -51,7 +51,7 @@ export default function ReadinessScore({ resumeText }) {
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-white mb-2">Weaknesses</h4>
+              <h4 className="text-sm font-semibold text-ink mb-2">Weaknesses</h4>
               <ul className="space-y-1">
                 {data.weaknesses?.map((w, i) => (
                   <li key={i} className="text-sm text-secondary flex items-start gap-2">

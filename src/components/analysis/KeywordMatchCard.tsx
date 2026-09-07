@@ -31,7 +31,7 @@ export default function KeywordMatchCard({ keywordMatch }: KeywordMatchCardProps
         {keywordMatch.map((item) => (
           <li key={item.keyword}>
             <div className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-2 text-sm text-white">
+              <span className="flex items-center gap-2 text-sm text-ink">
                 {item.found ? (
                   <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
                     <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">

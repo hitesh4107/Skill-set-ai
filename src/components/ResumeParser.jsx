@@ -57,7 +57,7 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
       </p>
       <textarea
         rows={10}
-        className="w-full rounded-xl border border-border bg-card p-4 text-sm text-white placeholder:text-secondary resize-y focus:outline-none focus:border-primary/50 transition-colors"
+        className="w-full rounded-xl border border-border bg-card p-4 text-sm text-ink placeholder:text-secondary resize-y focus:outline-none focus:border-primary/50 transition-colors"
         placeholder="Paste your resume content here..."
         value={resumeText}
         onChange={(e) => onResumeTextChange(e.target.value)}
@@ -73,7 +73,7 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
         <button
           onClick={() => fileInputRef.current?.click()}
           disabled={pdfLoading}
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-white hover:border-white/20 disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-ink hover:border-edge-strong disabled:opacity-50 transition-colors"
         >
           {pdfLoading ? (
             <>
@@ -128,7 +128,7 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
       {data && (
         <div className="mt-8 rounded-xl border border-border bg-card p-6 space-y-8">
           <div>
-            <h3 className="text-lg font-semibold text-white mb-4">Candidate Profile</h3>
+            <h3 className="text-lg font-semibold text-ink mb-4">Candidate Profile</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
                 { label: "Name", value: data.name },
@@ -139,7 +139,7 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
               ].map((item) => (
                 <div key={item.label} className="rounded-lg border border-border p-3">
                   <div className="text-xs font-medium text-secondary uppercase mb-1">{item.label}</div>
-                  <div className="text-sm text-white break-all">{item.value || "—"}</div>
+                  <div className="text-sm text-ink break-all">{item.value || "—"}</div>
                 </div>
               ))}
             </div>
@@ -147,14 +147,14 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
 
           {data.summary && (
             <div>
-              <h3 className="text-sm font-semibold text-white mb-3">Summary</h3>
+              <h3 className="text-sm font-semibold text-ink mb-3">Summary</h3>
               <p className="text-sm text-secondary leading-relaxed">{data.summary}</p>
             </div>
           )}
 
           {data.skills?.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-white mb-3">Skills</h3>
+              <h3 className="text-sm font-semibold text-ink mb-3">Skills</h3>
               <div className="flex flex-wrap gap-2">
                 {data.skills.map((skill, i) => (
                   <span
@@ -170,12 +170,12 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
 
           {data.experience?.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-white mb-3">Experience</h3>
+              <h3 className="text-sm font-semibold text-ink mb-3">Experience</h3>
               <div className="space-y-3">
                 {data.experience.map((exp, i) => (
                   <div key={i} className="rounded-lg border border-border p-4">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1">
-                      <span className="text-sm font-semibold text-white">{exp.role}</span>
+                      <span className="text-sm font-semibold text-ink">{exp.role}</span>
                       <span className="text-xs text-secondary">{exp.duration}</span>
                     </div>
                     <div className="text-xs text-primary mb-2">{exp.company}</div>
@@ -194,11 +194,11 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
 
           {data.education?.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-white mb-3">Education</h3>
+              <h3 className="text-sm font-semibold text-ink mb-3">Education</h3>
               <div className="space-y-3">
                 {data.education.map((edu, i) => (
                   <div key={i} className="rounded-lg border border-border p-4">
-                    <div className="text-sm font-semibold text-white">{edu.degree}</div>
+                    <div className="text-sm font-semibold text-ink">{edu.degree}</div>
                     <div className="text-xs text-primary">{edu.institution}</div>
                     <div className="text-xs text-secondary mt-1">{edu.year}</div>
                   </div>
@@ -209,11 +209,11 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
 
           {data.projects?.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-white mb-3">Projects</h3>
+              <h3 className="text-sm font-semibold text-ink mb-3">Projects</h3>
               <div className="space-y-3">
                 {data.projects.map((proj, i) => (
                   <div key={i} className="rounded-lg border border-border p-4">
-                    <div className="text-sm font-semibold text-white mb-1">{proj.name}</div>
+                    <div className="text-sm font-semibold text-ink mb-1">{proj.name}</div>
                     <p className="text-xs text-secondary mb-2">{proj.description}</p>
                     <div className="flex flex-wrap gap-2">
                       {proj.technologies?.map((tech, j) => (
@@ -230,7 +230,7 @@ export default function ResumeParser({ resumeText, onResumeTextChange }) {
 
           {data.certifications?.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-white mb-3">Certifications</h3>
+              <h3 className="text-sm font-semibold text-ink mb-3">Certifications</h3>
               <ul className="space-y-1">
                 {data.certifications.map((cert, i) => (
                   <li key={i} className="text-sm text-secondary">&#8226; {cert}</li>

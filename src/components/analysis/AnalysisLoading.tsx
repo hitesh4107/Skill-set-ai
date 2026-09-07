@@ -28,7 +28,7 @@ export default function AnalysisLoading({
             <div className="absolute inset-3 animate-pulse rounded-full bg-primary/10" />
           </div>
           <div className="min-w-0">
-            <p className="text-base font-semibold text-white">{stageLabel}</p>
+            <p className="text-base font-semibold text-ink">{stageLabel}</p>
             <p className="mt-0.5 truncate text-xs text-secondary">
               {STAGE_HINTS[stage]}
             </p>

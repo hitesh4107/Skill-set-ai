@@ -35,7 +35,7 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
             <RadarIcon className="h-6 w-6" />
           </span>
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white">Skill Gap Analysis</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-ink">Skill Gap Analysis</h2>
             <p className="text-sm text-secondary">
               Your skills vs. current industry demand.
             </p>
@@ -64,9 +64,9 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
 
       {loading && (
         <GlassCard className="flex items-center gap-4 p-6">
-          <div className="h-10 w-10 shrink-0 animate-spin rounded-full border-2 border-white/20 border-t-primary" />
+          <div className="h-10 w-10 shrink-0 animate-spin rounded-full border-2 border-edge-strong border-t-primary" />
           <div>
-            <p className="text-sm font-semibold text-white">Comparing your skills with the industry...</p>
+            <p className="text-sm font-semibold text-ink">Comparing your skills with the industry...</p>
             <p className="mt-0.5 text-xs text-secondary">
               Benchmarking against in-demand tech stacks.
             </p>
@@ -84,7 +84,7 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
       {!loading && result && (
         <div className="space-y-6">
           <GlassCard>
-            <p className="text-sm leading-relaxed text-zinc-200">{result.summary}</p>
+            <p className="text-sm leading-relaxed text-ink">{result.summary}</p>
           </GlassCard>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -93,7 +93,7 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
               className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                 activeCategory === "all"
                   ? "border-primary bg-primary/15 text-primary"
-                  : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                  : "border-edge bg-surface text-secondary hover:text-ink"
               }`}
             >
               All
@@ -104,8 +104,8 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
                 onClick={() => setActiveCategory(category.id)}
                 className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                   activeCategory === category.id
-                    ? "border-white/40 bg-white/10 text-white"
-                    : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                    ? "border-edge-strong bg-surface-strong text-ink"
+                    : "border-edge bg-surface text-secondary hover:text-ink"
                 }`}
               >
                 <span
@@ -121,7 +121,7 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
             <div className="xl:col-span-2">
               <GlassCard>
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <h3 className="text-base font-semibold text-white">Current vs. Industry</h3>
+                  <h3 className="text-base font-semibold text-ink">Current vs. Industry</h3>
                   <div className="flex items-center gap-3 text-[11px] text-secondary">
                     <span className="flex items-center gap-1.5">
                       <span className="h-2 w-4 rounded-sm bg-primary" /> Current
@@ -152,7 +152,7 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
             </div>
 
             <GlassCard className="flex flex-col">
-              <h3 className="mb-4 text-base font-semibold text-white">Category Radar</h3>
+              <h3 className="mb-4 text-base font-semibold text-ink">Category Radar</h3>
               <div className="mb-3 flex items-center justify-center gap-5 text-[11px] text-secondary">
                 <span className="flex items-center gap-1.5">
                   <span className="h-2 w-4 rounded-sm bg-primary" /> Current
@@ -176,10 +176,10 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
                   },
                 ]}
               />
-              <div className="mt-auto grid grid-cols-3 gap-2 border-t border-white/10 pt-4 text-center">
+              <div className="mt-auto grid grid-cols-3 gap-2 border-t border-edge pt-4 text-center">
                 {result.radar.map((item) => (
                   <div key={item.label}>
-                    <p className="text-sm font-bold text-white tabular-nums">
+                    <p className="text-sm font-bold text-ink tabular-nums">
                       {item.current}
                       <span className="text-[10px] font-medium text-secondary"> / {item.industry}</span>
                     </p>
@@ -191,7 +191,7 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
           </div>
 
           <GlassCard>
-            <h3 className="mb-4 text-base font-semibold text-white">Technology Tags</h3>
+            <h3 className="mb-4 text-base font-semibold text-ink">Technology Tags</h3>
             <TechTags skills={result.skills} />
             <p className="mt-4 text-[11px] text-secondary">
               Dot color reflects your gap:{" "}
@@ -204,7 +204,7 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
           <GlassCard>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-semibold text-white">Missing Skills</h3>
+                <h3 className="text-base font-semibold text-ink">Missing Skills</h3>
                 <p className="mt-0.5 text-xs text-secondary">
                   Priority, difficulty, and estimated learning time for each gap.
                 </p>
@@ -221,11 +221,11 @@ export default function SkillGapAnalysis({ resumeText, targetRole }: SkillGapAna
       )}
 
       {!loading && !result && !error && (
-        <GlassCard className="border-2 border-dashed border-white/10 p-10 text-center">
+        <GlassCard className="border-2 border-dashed border-edge p-10 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <RadarIcon className="h-6 w-6" />
           </div>
-          <h3 className="mt-4 text-base font-semibold text-white">Compare skills with the industry</h3>
+          <h3 className="mt-4 text-base font-semibold text-ink">Compare skills with the industry</h3>
           <p className="mx-auto mt-1.5 max-w-md text-sm text-secondary">
             Run the analysis to see progress bars, radar comparison, technology tags, and missing
             skills with priority levels, difficulty, and learning time.

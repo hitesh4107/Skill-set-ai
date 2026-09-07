@@ -80,7 +80,7 @@ export default function Features() {
     <section id="features" className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-ink tracking-tight">
             Everything You Need to{" "}
             <span className="bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent">
               Land Your Dream Role
@@ -100,7 +100,7 @@ export default function Features() {
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
                 {f.icon}
               </div>
-              <h3 className="text-base font-semibold text-white mb-2">{f.title}</h3>
+              <h3 className="text-base font-semibold text-ink mb-2">{f.title}</h3>
               <p className="text-sm text-secondary leading-relaxed">{f.desc}</p>
             </div>
           ))}

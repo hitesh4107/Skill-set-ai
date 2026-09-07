@@ -29,9 +29,9 @@ export default function InterviewPrep({ resumeText }) {
                   {q.category}
                 </span>
               </div>
-              <h4 className="text-sm font-semibold text-white mb-2">{q.question}</h4>
+              <h4 className="text-sm font-semibold text-ink mb-2">{q.question}</h4>
               <p className="text-xs text-secondary mb-2">
-                <span className="text-white">Expected answer:</span> {q.expectedAnswer}
+                <span className="text-ink">Expected answer:</span> {q.expectedAnswer}
               </p>
               <p className="text-xs text-secondary">
                 <span className="text-primary">Tip:</span> {q.preparationTip}

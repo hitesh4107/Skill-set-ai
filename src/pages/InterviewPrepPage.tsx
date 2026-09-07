@@ -7,11 +7,11 @@ export default function InterviewPrepPage() {
   const categories = new Set(INTERVIEW_QUESTIONS.map((q) => q.category)).size;
 
   return (
-    <div className="dashboard-bg min-h-screen text-white">
+    <div className="dashboard-bg min-h-screen text-ink">
       <DashboardHeader />
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-10">
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-8 sm:p-10">
+        <section className="relative overflow-hidden rounded-3xl border border-edge bg-surface p-8 sm:p-10">
           <div
             className="pointer-events-none absolute inset-0 opacity-60"
             style={{
@@ -35,15 +35,15 @@ export default function InterviewPrepPage() {
               </div>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-zinc-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-4 py-1.5 text-xs font-medium text-ink">
                 <span className="h-2 w-2 rounded-full bg-primary" />
                 {INTERVIEW_QUESTIONS.length} questions
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-zinc-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-4 py-1.5 text-xs font-medium text-ink">
                 <span className="h-2 w-2 rounded-full bg-sky-400" />
                 {categories} sections
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-zinc-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-4 py-1.5 text-xs font-medium text-ink">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
                 Timed mock interviews
               </span>

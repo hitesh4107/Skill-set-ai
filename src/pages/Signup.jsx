@@ -5,14 +5,14 @@ import { signUp, logInWithGoogle } from "../services/auth";
 function Field({ label, type, value, onChange, placeholder, autoComplete }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-white mb-2">{label}</label>
+      <label className="block text-sm font-medium text-ink mb-2">{label}</label>
       <input
         type={type}
         value={value}
         onChange={onChange}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        className="w-full rounded-lg border border-border bg-bg-main px-4 py-2.5 text-sm text-white placeholder:text-secondary focus:outline-none focus:border-primary/50 transition-colors"
+        className="w-full rounded-lg border border-border bg-bg-main px-4 py-2.5 text-sm text-ink placeholder:text-secondary focus:outline-none focus:border-primary/50 transition-colors"
       />
     </div>
   );
@@ -72,11 +72,11 @@ export default function Signup() {
         <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white font-bold">
           S
         </span>
-        <span className="text-xl font-semibold text-white">SkillSetAi</span>
+        <span className="text-xl font-semibold text-ink">SkillSetAi</span>
       </Link>
 
       <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8">
-        <h1 className="text-2xl font-bold text-white text-center mb-2">Create Account</h1>
+        <h1 className="text-2xl font-bold text-ink text-center mb-2">Create Account</h1>
         <p className="text-sm text-secondary text-center mb-8">
           Start your AI-powered career journey.
         </p>
@@ -138,7 +138,7 @@ export default function Signup() {
         <button
           onClick={handleGoogle}
           disabled={loading}
-          className="w-full rounded-lg border border-border bg-bg-main px-4 py-2.5 text-sm font-medium text-white hover:border-white/20 disabled:opacity-50 transition-colors"
+          className="w-full rounded-lg border border-border bg-bg-main px-4 py-2.5 text-sm font-medium text-ink hover:border-edge-strong disabled:opacity-50 transition-colors"
         >
           Continue with Google
         </button>

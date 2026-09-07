@@ -30,10 +30,10 @@ export default function RecommendedSkillsWidget({ skills }: RecommendedSkillsWid
         {skills.map((skill) => (
           <li
             key={skill.name}
-            className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/5 px-3 py-2.5"
+            className="flex items-center gap-3 rounded-xl border border-edge bg-surface px-3 py-2.5"
           >
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-white">{skill.name}</p>
+              <p className="truncate text-sm font-medium text-ink">{skill.name}</p>
             </div>
             <span
               className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold capitalize ${IMPORTANCE_STYLES[skill.importance]}`}

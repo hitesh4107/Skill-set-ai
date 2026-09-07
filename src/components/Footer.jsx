@@ -37,7 +37,7 @@ export default function Footer() {
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white text-sm font-bold">
                 S
               </span>
-              <span className="text-lg font-semibold text-white">SkillSetAi</span>
+              <span className="text-lg font-semibold text-ink">SkillSetAi</span>
             </Link>
             <p className="text-sm text-secondary leading-relaxed max-w-xs">
               AI-powered career acceleration platform. Transform your resume into opportunities.
@@ -46,13 +46,13 @@ export default function Footer() {
 
           {footerLinks.map((group) => (
             <div key={group.label}>
-              <h4 className="text-sm font-semibold text-white mb-4">{group.label}</h4>
+              <h4 className="text-sm font-semibold text-ink mb-4">{group.label}</h4>
               <ul className="space-y-3">
                 {group.links.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-sm text-secondary hover:text-white transition-colors"
+                      className="text-sm text-secondary hover:text-ink transition-colors"
                     >
                       {link.label}
                     </a>
@@ -68,10 +68,10 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} SkillSetAi. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <a href="#" className="text-xs text-secondary hover:text-white transition-colors">
+            <a href="#" className="text-xs text-secondary hover:text-ink transition-colors">
               Privacy Policy
             </a>
-            <a href="#" className="text-xs text-secondary hover:text-white transition-colors">
+            <a href="#" className="text-xs text-secondary hover:text-ink transition-colors">
               Terms of Service
             </a>
           </div>

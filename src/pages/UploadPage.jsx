@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import DashboardHeader from "../components/DashboardHeader";
@@ -41,6 +41,7 @@ export default function UploadPage() {
   const [targetRole, setTargetRole] = useState(() => {
     try { return localStorage.getItem(TARGET_ROLE_KEY) || ""; } catch { return ""; }
   });
+  const parsePromiseRef = useRef(null);
 
   useEffect(() => {
     preloadPdfParser().catch(() => {});
@@ -57,6 +58,12 @@ export default function UploadPage() {
       const record = await withMinDuration(saveResume(selected, user?.uid, setProgress));
       setFile(record);
       setStage(STAGES.ready);
+      parsePromiseRef.current = extractTextFromPdf(selected, record.id);
+      parsePromiseRef.current.then((text) => {
+        if (user?.uid) {
+          saveResumeText(user.uid, text).catch(() => {});
+        }
+      }).catch(() => {});
     } catch (err) {
       setError(err.message || "Upload failed. Please try again.");
       setStage(STAGES.error);
@@ -80,10 +87,10 @@ export default function UploadPage() {
     setExtractionProgress(0);
     setError(null);
     try {
-      const resumeText = await withMinDuration(
-        extractTextFromPdf(selectedFile, file?.id, setExtractionProgress),
-        200
-      );
+      const parsePromise =
+        parsePromiseRef.current ??
+        extractTextFromPdf(selectedFile, file?.id, setExtractionProgress);
+      const resumeText = await withMinDuration(parsePromise, 200);
       if (user?.uid) {
         try {
           await saveResumeText(user.uid, resumeText);
@@ -124,10 +131,11 @@ export default function UploadPage() {
     setFile(null);
     setSelectedFile(null);
     setError(null);
+    parsePromiseRef.current = null;
   };
 
   return (
-    <div className="min-h-screen bg-bg-main text-white">
+    <div className="min-h-screen bg-bg-main text-ink">
       <DashboardHeader />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-8">
@@ -158,7 +166,7 @@ export default function UploadPage() {
                 <div className="flex flex-col sm:flex-row gap-3">
                   <button
                     onClick={handlePreview}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-secondary hover:text-white hover:border-white/20 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-secondary hover:text-ink hover:border-edge-strong transition-colors"
                   >
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -168,7 +176,7 @@ export default function UploadPage() {
                   </button>
                   <button
                     onClick={handleDownload}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-secondary hover:text-white hover:border-white/20 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-secondary hover:text-ink hover:border-edge-strong transition-colors"
                   >
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -186,7 +194,7 @@ export default function UploadPage() {
                   </button>
                   <button
                     onClick={handleReset}
-                    className="rounded-lg border border-border px-6 py-3 text-sm font-medium text-secondary hover:text-white hover:border-white/20 transition-colors"
+                    className="rounded-lg border border-border px-6 py-3 text-sm font-medium text-secondary hover:text-ink hover:border-edge-strong transition-colors"
                   >
                     Upload Another
                   </button>
@@ -200,7 +208,7 @@ export default function UploadPage() {
           <div className="space-y-6">
             <div className="rounded-xl border border-border bg-card p-8 text-center">
               <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-border border-t-primary" />
-              <p className="mt-4 text-sm font-medium text-white">Preparing your analysis</p>
+              <p className="mt-4 text-sm font-medium text-ink">Preparing your analysis</p>
               <p className="mt-1 text-xs text-secondary">
                 {extractionProgress < 45
                   ? "Loading PDF parser..."
@@ -209,7 +217,7 @@ export default function UploadPage() {
                     : "Almost done..."}
               </p>
               <div className="mt-4 mx-auto max-w-xs">
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-strong">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-primary to-primary-hover transition-all duration-300 ease-out"
                     style={{ width: `${extractionProgress}%` }}

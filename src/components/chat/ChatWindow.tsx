@@ -37,16 +37,16 @@ export default function ChatWindow({
 
   return (
     <div className="flex h-full min-w-0 flex-1 flex-col">
-      <header className="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-4">
+      <header className="flex h-16 shrink-0 items-center gap-3 border-b border-edge px-4">
         <button
           onClick={onOpenSidebar}
-          className="rounded-lg p-2 text-secondary transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+          className="rounded-lg p-2 text-secondary transition-colors hover:bg-surface-strong hover:text-ink lg:hidden"
           aria-label="Open chat history"
         >
           <MenuIcon className="h-5 w-5" />
         </button>
         <div className="min-w-0">
-          <h2 className="truncate text-sm font-semibold text-white">
+          <h2 className="truncate text-sm font-semibold text-ink">
             {session?.title ?? "New Chat"}
           </h2>
           <p className="text-[11px] text-secondary">
@@ -64,7 +64,7 @@ export default function ChatWindow({
             <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-amber-500 text-white shadow-[0_8px_32px_rgba(249,115,22,0.4)]">
               <SparkleIcon className="h-8 w-8" />
             </span>
-            <h3 className="mt-5 text-2xl font-bold tracking-tight text-white">
+            <h3 className="mt-5 text-2xl font-bold tracking-tight text-ink">
               Your AI Career Assistant
             </h3>
             <p className="mt-2 max-w-md text-sm text-secondary">
@@ -102,7 +102,7 @@ export default function ChatWindow({
         <div ref={bottomRef} />
       </div>
 
-      <div className="shrink-0 border-t border-white/10 px-4 py-4">
+      <div className="shrink-0 border-t border-edge px-4 py-4">
         <ChatInput onSend={onSend} disabled={thinking} />
       </div>
     </div>

@@ -34,19 +34,19 @@ export default function DashboardHeader() {
             <Link
               key={link.to}
               to={link.to}
-              className="text-sm text-secondary hover:text-white transition-colors"
+              className="text-sm text-secondary hover:text-ink transition-colors"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <Link to="/profile" className="ml-auto hidden sm:block text-sm text-secondary hover:text-white transition-colors">
+        <Link to="/profile" className="ml-auto hidden sm:block text-sm text-secondary hover:text-ink transition-colors">
           {user?.displayName || user?.email}
         </Link>
         <button
           onClick={handleLogout}
-          className="ml-3 rounded-lg border border-border px-4 py-1.5 text-sm text-secondary hover:text-white hover:border-white/20 transition-colors"
+          className="ml-3 rounded-lg border border-border px-4 py-1.5 text-sm text-secondary hover:text-ink hover:border-edge-strong transition-colors"
         >
           Sign Out
         </button>

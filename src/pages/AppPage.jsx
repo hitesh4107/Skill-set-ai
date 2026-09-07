@@ -67,20 +67,20 @@ export default function AppPage() {
   };
 
   return (
-    <div className="dashboard-bg min-h-screen text-white">
+    <div className="dashboard-bg min-h-screen text-ink">
       <DashboardHeader />
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-10">
         <ResumeParser resumeText={resumeText} onResumeTextChange={setResumeText} />
 
         {currentMeta && (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-edge bg-surface px-4 py-3">
             <span className="text-xs text-secondary">Stored locally:</span>
-            <span className="text-xs font-medium text-zinc-200 truncate max-w-[200px]">{currentMeta.name}</span>
+            <span className="text-xs font-medium text-ink truncate max-w-[200px]">{currentMeta.name}</span>
             {currentMeta.sizeLabel && <span className="text-xs text-secondary">({currentMeta.sizeLabel})</span>}
             <button
               onClick={handlePreview}
-              className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-secondary hover:text-white hover:border-white/20 transition-colors"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-edge bg-surface px-3 py-1.5 text-xs font-medium text-secondary hover:text-ink hover:border-edge-strong transition-colors"
             >
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -90,7 +90,7 @@ export default function AppPage() {
             </button>
             <button
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-secondary hover:text-white hover:border-white/20 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-edge bg-surface px-3 py-1.5 text-xs font-medium text-secondary hover:text-ink hover:border-edge-strong transition-colors"
             >
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

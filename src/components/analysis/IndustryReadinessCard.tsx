@@ -33,7 +33,7 @@ export default function IndustryReadinessCard({
         {industries.map((industry) => (
           <div key={industry.industry}>
             <div className="flex items-center justify-between gap-3">
-              <h4 className="text-sm font-semibold text-white">{industry.industry}</h4>
+              <h4 className="text-sm font-semibold text-ink">{industry.industry}</h4>
               <span className="text-sm font-bold text-primary tabular-nums">
                 {industry.readiness}%
               </span>

@@ -40,7 +40,7 @@ export default function ChatSidebar({
     <div className="flex h-full flex-col">
       <button
         onClick={onCreate}
-        className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-primary/40 hover:bg-primary/10"
+        className="flex items-center gap-2 rounded-xl border border-edge bg-surface px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-primary/40 hover:bg-primary/10"
       >
         <PlusIcon className="h-4 w-4 text-primary" />
         New Chat
@@ -73,7 +73,7 @@ export default function ChatSidebar({
                     }
                   }}
                   className={`group flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 transition-colors ${
-                    active ? "bg-primary/15 text-white" : "text-secondary hover:bg-white/5 hover:text-white"
+                    active ? "bg-primary/15 text-primary" : "text-secondary hover:bg-surface-strong hover:text-ink"
                   }`}
                 >
                   <SparkleIcon
@@ -91,7 +91,7 @@ export default function ChatSidebar({
                       onDelete(session.id);
                     }}
                     aria-label={`Delete ${session.title}`}
-                    className="shrink-0 rounded-lg p-1.5 text-secondary opacity-0 transition-all group-hover:opacity-100 hover:bg-white/10 hover:text-red-400"
+                    className="shrink-0 rounded-lg p-1.5 text-secondary opacity-0 transition-all group-hover:opacity-100 hover:bg-surface-strong hover:text-red-400"
                   >
                     <TrashIcon className="h-4 w-4" />
                   </button>

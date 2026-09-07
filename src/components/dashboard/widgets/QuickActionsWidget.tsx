@@ -77,13 +77,13 @@ export default function QuickActionsWidget({
             <>
               <span
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                  action.tone === "primary" ? "bg-primary/15 text-primary" : "bg-white/5 text-secondary"
+                  action.tone === "primary" ? "bg-primary/15 text-primary" : "bg-surface text-secondary"
                 }`}
               >
                 {action.icon}
               </span>
               <span className="min-w-0">
-                <span className="block text-sm font-semibold text-white">{action.label}</span>
+                <span className="block text-sm font-semibold text-ink">{action.label}</span>
                 <span className="block truncate text-xs text-secondary">{action.description}</span>
               </span>
             </>
@@ -92,7 +92,7 @@ export default function QuickActionsWidget({
           const classes =
             action.tone === "primary"
               ? "border-primary/30 bg-primary/10 hover:bg-primary/20"
-              : "border-white/10 bg-white/5 hover:bg-white/10";
+              : "border-edge bg-surface hover:bg-surface-strong";
 
           const disabled = action.label === "Re-run Analysis" && disabledReanalyze;
 

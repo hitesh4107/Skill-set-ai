@@ -22,12 +22,12 @@ export default function ChatPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="dashboard-bg h-screen text-white">
+    <div className="dashboard-bg h-screen text-ink">
       <DashboardHeader />
 
       <div className="h-[calc(100dvh-4rem)] px-0 py-4 sm:px-4">
         <div className="relative mx-auto flex h-full max-w-7xl gap-4">
-          <aside className="hidden w-72 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xl lg:block">
+          <aside className="hidden w-72 shrink-0 overflow-hidden rounded-2xl border border-edge bg-surface p-4 backdrop-blur-xl lg:block">
             <ChatSidebar
               sessions={sessions}
               activeId={activeSession?.id ?? null}
@@ -43,7 +43,7 @@ export default function ChatPage() {
                 className="absolute inset-0 bg-black/60 backdrop-blur-sm"
                 onClick={() => setSidebarOpen(false)}
               />
-              <aside className="absolute top-0 left-0 h-full w-72 overflow-hidden rounded-r-2xl border-r border-white/10 bg-card p-4 shadow-2xl">
+              <aside className="absolute top-0 left-0 h-full w-72 overflow-hidden rounded-r-2xl border-r border-edge bg-card p-4 shadow-2xl">
                 <ChatSidebar
                   sessions={sessions}
                   activeId={activeSession?.id ?? null}
@@ -56,7 +56,7 @@ export default function ChatPage() {
             </div>
           )}
 
-          <main className="min-w-0 flex-1 overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl">
+          <main className="min-w-0 flex-1 overflow-hidden rounded-2xl border border-edge bg-surface backdrop-blur-xl">
             <ChatWindow
               session={activeSession}
               thinking={thinking}

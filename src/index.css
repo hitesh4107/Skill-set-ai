@@ -8,7 +8,23 @@
   --color-secondary: #a1a1aa;
   --color-border: #27272a;
 
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-edge: var(--edge);
+  --color-edge-strong: var(--edge-strong);
+
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --ink: #f4f4f5;
+  --ink-soft: #d4d4d8;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.1);
+  --edge: rgba(255, 255, 255, 0.1);
+  --edge-strong: rgba(255, 255, 255, 0.2);
 }
 
 html {
@@ -18,7 +34,7 @@ html {
 body {
   margin: 0;
   background-color: var(--color-bg-main);
-  color: #fff;
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -103,6 +119,15 @@ html.light-mode {
   --color-card: #ffffff;
   --color-secondary: #6b7280;
   --color-border: #e5e7eb;
+}
+
+html.light-mode:root {
+  --ink: #111827;
+  --ink-soft: #374151;
+  --surface: rgba(17, 24, 39, 0.04);
+  --surface-strong: rgba(17, 24, 39, 0.08);
+  --edge: rgba(17, 24, 39, 0.1);
+  --edge-strong: rgba(17, 24, 39, 0.16);
 }
 
 html.light-mode body {

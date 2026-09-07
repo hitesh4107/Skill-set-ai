@@ -26,7 +26,7 @@ export default function HowItWorks() {
     <section id="how-it-works" className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-ink tracking-tight">
             How It{" "}
             <span className="bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent">
               Works
@@ -47,7 +47,7 @@ export default function HowItWorks() {
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-card border border-border mb-6">
                   <span className="text-xl font-bold text-primary">{s.step}</span>
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-3">{s.title}</h3>
+                <h3 className="text-lg font-semibold text-ink mb-3">{s.title}</h3>
                 <p className="text-sm text-secondary leading-relaxed max-w-xs">{s.desc}</p>
               </div>
             </div>

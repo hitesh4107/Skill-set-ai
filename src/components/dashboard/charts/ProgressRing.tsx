@@ -54,7 +54,7 @@ export default function ProgressRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-3xl font-bold text-white tabular-nums">
+        <span className="text-3xl font-bold text-ink tabular-nums">
           {Math.round(clamped)}
         </span>
         {sublabel && <span className="mt-0.5 text-[10px] font-medium text-secondary">{sublabel}</span>}

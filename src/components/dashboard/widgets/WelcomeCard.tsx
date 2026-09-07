@@ -36,7 +36,7 @@ export default function WelcomeCard({ name, summary, score }: WelcomeCardProps) 
           <p className="text-xs font-medium uppercase tracking-widest text-primary">
             {greeting()} · {formatDate()}
           </p>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">
+          <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink">
             {name ? `Welcome back, ${name}` : "Welcome back"}
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-secondary">
@@ -46,8 +46,8 @@ export default function WelcomeCard({ name, summary, score }: WelcomeCardProps) 
         </div>
 
         {typeof score === "number" && (
-          <div className="shrink-0 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-center backdrop-blur-xl">
-            <p className="text-3xl font-bold text-white tabular-nums">{score}</p>
+          <div className="shrink-0 rounded-2xl border border-edge bg-surface px-5 py-4 text-center backdrop-blur-xl">
+            <p className="text-3xl font-bold text-ink tabular-nums">{score}</p>
             <p className="mt-0.5 text-[11px] font-medium text-secondary">
               Placement Readiness
             </p>

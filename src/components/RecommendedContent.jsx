@@ -26,7 +26,7 @@ export default function RecommendedContent({ resumeText }) {
           {projects.data.recommendedProjects.map((p, i) => (
             <div key={i} className="rounded-xl border border-border bg-card p-4">
               <div className="flex items-center justify-between mb-2">
-                <h4 className="font-semibold text-sm text-white">{p.title}</h4>
+                <h4 className="font-semibold text-sm text-ink">{p.title}</h4>
                 <span className={`text-xs font-medium px-2 py-0.5 rounded ${
                   p.difficulty === "beginner" ? "bg-green-500/20 text-green-400" :
                   p.difficulty === "intermediate" ? "bg-amber-500/20 text-amber-400" :
@@ -37,7 +37,7 @@ export default function RecommendedContent({ resumeText }) {
               </div>
               <p className="text-xs text-secondary mb-2">{p.description}</p>
               <p className="text-xs text-secondary mb-1">
-                <span className="text-white">Tech:</span> {p.technologies?.join(", ")}
+                <span className="text-ink">Tech:</span> {p.technologies?.join(", ")}
               </p>
               <p className="text-xs text-secondary">{p.reason}</p>
             </div>
@@ -64,7 +64,7 @@ export default function RecommendedContent({ resumeText }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {certs.data.recommendedCertifications.map((c, i) => (
             <div key={i} className="rounded-xl border border-border bg-card p-4">
-              <h4 className="font-semibold text-sm text-white mb-1">{c.name}</h4>
+              <h4 className="font-semibold text-sm text-ink mb-1">{c.name}</h4>
               <p className="text-xs text-primary mb-2">{c.provider}</p>
               <p className="text-xs text-secondary mb-2">{c.description}</p>
               <p className="text-xs text-secondary mb-2">{c.relevance}</p>

@@ -105,16 +105,17 @@ src/
 ├── services/
 │   ├── auth.js          # Firebase authentication
 │   ├── gemini.js        # Gemini AI service
-│   ├── resumeStorage.js # Storage facade (cloud or local)
-│   ├── cloudResumeStorage.js   # Firebase Storage + Firestore backend
-│   ├── localResumeStorage.js   # Local fallback backend
+│   ├── resumeStorage.js # Local-first storage facade with background cloud sync
+│   ├── resumeSync.js    # Background Firebase Storage/Firestore upload queue
+│   ├── pdfStorage.js    # IndexedDB PDF/parsed-text persistence
 │   └── fileParser.js    # PDF text extraction (pdfjs-dist, lazy-loaded)
 └── main.jsx             # App entry point
 ```
 
 ## How It Works
 
-1. **Upload** — drop your resume PDF at `/upload`; it is validated, uploaded, and parsed
+1. **Upload** — drop your resume PDF at `/upload`; it is validated, saved instantly to IndexedDB, and parsed (no waiting on the network)
+2. **Background sync** — when signed in, the PDF is uploaded to Firebase Storage + Firestore in the background with offline/retry handling
 2. **Analyze** — parsed text is sent to Gemini across 10+ analysis dimensions
 3. **Insights** — structured reports show scores, gaps, improvements, and recommendations
 4. **Act** — follow your roadmap, practice interview questions, and close skill gaps

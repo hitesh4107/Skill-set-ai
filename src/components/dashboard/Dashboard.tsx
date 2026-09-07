@@ -41,7 +41,7 @@ export default function Dashboard({ resumeText, userName, targetRole, onTargetRo
             <SparkleIcon className="h-6 w-6" />
           </span>
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white">Your Dashboard</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-ink">Your Dashboard</h2>
             <p className="text-sm text-secondary">
               Scores, skill gaps, and your personalized career plan.
             </p>
@@ -144,11 +144,11 @@ export default function Dashboard({ resumeText, userName, targetRole, onTargetRo
       )}
 
       {!loading && !analysis && !error && (
-        <GlassCard className="border-2 border-dashed border-white/10 p-12 text-center">
+        <GlassCard className="border-2 border-dashed border-edge p-12 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <SparkleIcon className="h-7 w-7" />
           </div>
-          <h3 className="mt-5 text-lg font-semibold text-white">
+          <h3 className="mt-5 text-lg font-semibold text-ink">
             Your personalized dashboard is waiting
           </h3>
           <p className="mx-auto mt-2 max-w-md text-sm text-secondary">

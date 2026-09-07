@@ -20,7 +20,7 @@ export default function LearningStreakWidget({ streak, bestStreak }: LearningStr
           </span>
           <span className="absolute -right-7 top-2 text-2xl">🔥</span>
         </div>
-        <p className="mt-1 text-sm font-medium text-white">days in a row</p>
+        <p className="mt-1 text-sm font-medium text-ink">days in a row</p>
         <p className="mt-1 text-xs text-secondary">Best streak: {bestStreak} days</p>
       </div>
 
@@ -33,7 +33,7 @@ export default function LearningStreakWidget({ streak, bestStreak }: LearningStr
                 ? "bg-primary/80"
                 : index === 6
                   ? "bg-primary ring-2 ring-primary/30"
-                  : "bg-white/5"
+                  : "bg-surface"
             }`}
             style={index < Math.min(streak, 7) ? { opacity: 0.6 + (index / 7) * 0.4 } : undefined}
           />

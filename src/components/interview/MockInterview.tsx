@@ -101,7 +101,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
             <MicIcon className="h-6 w-6" />
           </span>
           <div>
-            <h3 className="text-xl font-bold tracking-tight text-white">Mock Interview</h3>
+            <h3 className="text-xl font-bold tracking-tight text-ink">Mock Interview</h3>
             <p className="mt-1 text-sm text-secondary">
               Practice with a timed session drawn from the question bank. Configure your
               interview and press start.
@@ -122,7 +122,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
                   className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                     category === item
                       ? "border-primary bg-primary/15 text-primary"
-                      : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                      : "border-edge bg-surface text-secondary hover:text-ink"
                   }`}
                 >
                   {item === "All" ? "All" : categoryLabel(item as InterviewCategory)}
@@ -143,7 +143,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
                   className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                     difficulty === item
                       ? "border-primary bg-primary/15 text-primary"
-                      : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                      : "border-edge bg-surface text-secondary hover:text-ink"
                   }`}
                 >
                   {item}
@@ -164,7 +164,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
                   className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                     count === item
                       ? "border-primary bg-primary/15 text-primary"
-                      : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                      : "border-edge bg-surface text-secondary hover:text-ink"
                   }`}
                 >
                   {item}
@@ -191,7 +191,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
           </button>
           <button
             onClick={onExit}
-            className="rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-medium text-secondary transition-colors hover:text-white"
+            className="rounded-xl border border-edge bg-surface px-6 py-3 text-sm font-medium text-secondary transition-colors hover:text-ink"
           >
             Back to Questions
           </button>
@@ -216,7 +216,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
               <p className="text-[11px] font-semibold uppercase tracking-wider text-secondary">
                 Question {index + 1} of {queue.length}
               </p>
-              <h3 className="text-lg font-bold text-white">Mock Interview</h3>
+              <h3 className="text-lg font-bold text-ink">Mock Interview</h3>
             </div>
           </div>
 
@@ -224,7 +224,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
             className={`rounded-2xl border px-5 py-2.5 text-center ${
               timeLow
                 ? "border-red-500/40 bg-red-500/10 text-red-300"
-                : "border-white/10 bg-white/5 text-white"
+                : "border-edge bg-surface text-ink"
             }`}
           >
             <p className="text-[10px] font-semibold uppercase tracking-wider opacity-70">
@@ -237,7 +237,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
         </div>
 
         <div className="mt-6">
-          <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-surface-strong">
             <div
               className="h-full rounded-full bg-gradient-to-r from-primary to-amber-400 transition-all duration-500"
               style={{ width: `${((index + 1) / queue.length) * 100}%` }}
@@ -258,24 +258,24 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
               {current.difficulty}
             </span>
           </div>
-          <h4 className="mt-3 text-xl font-semibold leading-snug text-white">{current.title}</h4>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-200">{current.description}</p>
+          <h4 className="mt-3 text-xl font-semibold leading-snug text-ink">{current.title}</h4>
+          <p className="mt-2 text-sm leading-relaxed text-ink">{current.description}</p>
         </div>
 
         {revealed && (
-          <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-5">
+          <div className="mt-6 rounded-xl border border-edge bg-surface p-5">
             <h4 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-secondary">
               <LightbulbIcon className="h-4 w-4 text-primary" />
               Sample Approach
             </h4>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-300">{current.answer}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink">{current.answer}</p>
           </div>
         )}
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <button
             onClick={() => setRunning((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+            className="inline-flex items-center gap-2 rounded-xl border border-edge bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-strong"
           >
             <ClockIcon className="h-4 w-4 text-primary" />
             {running ? "Pause" : "Resume"} Timer
@@ -283,7 +283,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
           {!revealed && (
             <button
               onClick={() => setRevealed(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-xl border border-edge bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-strong"
             >
               <LightbulbIcon className="h-4 w-4 text-primary" />
               Reveal Answer
@@ -305,7 +305,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
       <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary">
         <TargetIcon className="h-7 w-7" />
       </span>
-      <h3 className="mt-4 text-xl font-bold text-white">Interview Complete</h3>
+      <h3 className="mt-4 text-xl font-bold text-ink">Interview Complete</h3>
       <p className="mt-2 text-sm text-secondary">
         You worked through {queue.length} questions. Review the ones you found tough, then run
         another session.
@@ -320,7 +320,7 @@ export default function MockInterview({ onExit }: MockInterviewProps) {
         </button>
         <button
           onClick={onExit}
-          className="rounded-xl border border-white/10 bg-white/5 px-6 py-2.5 text-sm font-medium text-secondary transition-colors hover:text-white"
+          className="rounded-xl border border-edge bg-surface px-6 py-2.5 text-sm font-medium text-secondary transition-colors hover:text-ink"
         >
           Back to Questions
         </button>

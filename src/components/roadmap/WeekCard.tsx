@@ -19,8 +19,8 @@ interface WeekCardProps {
 const STATUS_STYLES: Record<WeekPlan["status"], string> = {
   completed: "border-green-500/30 bg-green-500/10 text-green-300",
   "in-progress": "border-primary/40 bg-primary/15 text-primary",
-  upcoming: "border-white/10 bg-white/5 text-secondary",
-  locked: "border-white/10 bg-white/5 text-secondary/50",
+  upcoming: "border-edge bg-surface text-secondary",
+  locked: "border-edge bg-surface text-secondary/50",
 };
 
 const LC_DIFFICULTY: Record<string, string> = {
@@ -59,7 +59,7 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-semibold text-white">{plan.focus}</h3>
+            <h3 className="text-sm font-semibold text-ink">{plan.focus}</h3>
             <span
               className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold capitalize ${STATUS_STYLES[plan.status]}`}
             >
@@ -70,8 +70,8 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
         </div>
 
         <div className="hidden shrink-0 items-center gap-2 sm:flex">
-          <span className="text-sm font-bold text-white tabular-nums">{progress}%</span>
-          <span className="h-2 w-24 overflow-hidden rounded-full bg-white/10">
+          <span className="text-sm font-bold text-ink tabular-nums">{progress}%</span>
+          <span className="h-2 w-24 overflow-hidden rounded-full bg-surface-strong">
             <span
               className="block h-full rounded-full bg-gradient-to-r from-primary to-amber-400"
               style={{ width: `${progress}%`, transition: "width 0.4s ease-out" }}
@@ -86,7 +86,7 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
         />
       </button>
 
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/10 sm:hidden">
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-strong sm:hidden">
         <span
           className="block h-full rounded-full bg-gradient-to-r from-primary to-amber-400"
           style={{ width: `${progress}%`, transition: "width 0.4s ease-out" }}
@@ -94,7 +94,7 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
       </div>
 
       {expanded && (
-        <div className="mt-5 space-y-6 border-t border-white/10 pt-5">
+        <div className="mt-5 space-y-6 border-t border-edge pt-5">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div>
               <h4 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-secondary">
@@ -104,7 +104,7 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
                 {plan.topics.map((topic) => (
                   <span
                     key={topic}
-                    className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-200"
+                    className="rounded-lg border border-edge bg-surface px-2.5 py-1 text-xs font-medium text-ink"
                   >
                     {topic}
                   </span>
@@ -118,7 +118,7 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
               </h4>
               <ul className="space-y-2">
                 {plan.projects.map((project) => (
-                  <li key={project} className="flex items-start gap-2 text-sm text-zinc-200">
+                  <li key={project} className="flex items-start gap-2 text-sm text-ink">
                     <FolderIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     {project}
                   </li>
@@ -134,7 +134,7 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
                 {plan.videos.map((video) => (
                   <li
                     key={video.title}
-                    className="flex items-start gap-2 text-sm text-zinc-200"
+                    className="flex items-start gap-2 text-sm text-ink"
                   >
                     <PlayIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <span>
@@ -156,7 +156,7 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
                 {plan.articles.map((article) => (
                   <li
                     key={article.title}
-                    className="flex items-start gap-2 text-sm text-zinc-200"
+                    className="flex items-start gap-2 text-sm text-ink"
                   >
                     <DocumentIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <span>
@@ -178,9 +178,9 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
                 {plan.leetcode.map((problem) => (
                   <span
                     key={problem.title}
-                    className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs"
+                    className="rounded-lg border border-edge bg-surface px-2.5 py-1.5 text-xs"
                   >
-                    <span className="font-medium text-zinc-100">{problem.title}</span>
+                    <span className="font-medium text-ink">{problem.title}</span>
                     <span
                       className={`ml-2 rounded-full border px-1.5 py-0.5 text-[9px] font-semibold uppercase ${LC_DIFFICULTY[problem.difficulty]}`}
                     >
@@ -198,7 +198,7 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
               </h4>
               <ul className="space-y-2">
                 {plan.interviewQuestions.map((question) => (
-                  <li key={question} className="flex items-start gap-2 text-sm text-zinc-200">
+                  <li key={question} className="flex items-start gap-2 text-sm text-ink">
                     <MicIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     {question}
                   </li>
@@ -224,7 +224,7 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
                     className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                       checked[index]
                         ? "border-green-500/30 bg-green-500/10"
-                        : "border-white/5 bg-white/5 hover:border-white/20"
+                        : "border-edge bg-surface hover:border-edge-strong"
                     }`}
                   >
                     <span
@@ -238,7 +238,7 @@ export default function WeekCard({ plan, expanded, onToggle }: WeekCardProps) {
                     </span>
                     <span
                       className={`flex-1 text-sm ${
-                        checked[index] ? "text-green-200 line-through" : "text-zinc-200"
+                        checked[index] ? "text-green-200 line-through" : "text-ink"
                       }`}
                     >
                       {goal.goal}

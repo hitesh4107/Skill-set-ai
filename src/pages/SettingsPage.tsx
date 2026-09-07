@@ -68,7 +68,7 @@ function Toggle({
   return (
     <div className="flex items-center justify-between gap-4 py-3">
       <div className="min-w-0">
-        <p className="text-sm font-medium text-white">{label}</p>
+        <p className="text-sm font-medium text-ink">{label}</p>
         {description && <p className="mt-0.5 text-xs text-secondary">{description}</p>}
       </div>
       <button
@@ -76,7 +76,7 @@ function Toggle({
         aria-checked={enabled}
         onClick={() => onChange(!enabled)}
         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-bg-main ${
-          enabled ? "bg-primary" : "bg-white/15"
+          enabled ? "bg-primary" : "bg-surface-strong"
         }`}
       >
         <span
@@ -94,7 +94,7 @@ function SectionHeading({ id }: { id: SectionId }) {
   return (
     <div id={id} className="scroll-mt-24 flex items-center gap-3 mb-4">
       <span className="text-xl">{meta.icon}</span>
-      <h2 className="text-lg font-bold text-white">{meta.label}</h2>
+      <h2 className="text-lg font-bold text-ink">{meta.label}</h2>
     </div>
   );
 }
@@ -158,7 +158,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="dashboard-bg min-h-screen text-white">
+    <div className="dashboard-bg min-h-screen text-ink">
       <DashboardHeader />
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-10">
@@ -176,7 +176,7 @@ export default function SettingsPage() {
         <div className="lg:hidden mb-6">
           <button
             onClick={() => setMobileNavOpen(!mobileNavOpen)}
-            className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium"
+            className="flex w-full items-center justify-between rounded-xl border border-edge bg-surface px-4 py-3 text-sm font-medium"
           >
             <span className="flex items-center gap-2">
               <span>{SECTION_META[activeSection].icon}</span>
@@ -192,7 +192,7 @@ export default function SettingsPage() {
             </svg>
           </button>
           {mobileNavOpen && (
-            <div className="mt-2 rounded-xl border border-white/10 bg-white/5 p-2 space-y-1">
+            <div className="mt-2 rounded-xl border border-edge bg-surface p-2 space-y-1">
               {SECTION_IDS.map((id) => {
                 const meta = SECTION_META[id];
                 return (
@@ -202,7 +202,7 @@ export default function SettingsPage() {
                     className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                       activeSection === id
                         ? "bg-primary/15 text-primary"
-                        : "text-secondary hover:text-white hover:bg-white/5"
+                        : "text-secondary hover:text-ink hover:bg-surface-strong"
                     } ${id === "delete" ? "text-red-400 hover:text-red-400" : ""}`}
                   >
                     <span className="text-base">{meta.icon}</span>
@@ -227,7 +227,7 @@ export default function SettingsPage() {
                     className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium whitespace-nowrap transition-colors ${
                       activeSection === id
                         ? "bg-primary/15 text-primary"
-                        : "text-secondary hover:text-white hover:bg-white/5"
+                        : "text-secondary hover:text-ink hover:bg-surface-strong"
                     } ${id === "delete" ? "text-red-400 hover:text-red-400" : ""}`}
                   >
                     <span className="text-base">{meta.icon}</span>
@@ -244,7 +244,7 @@ export default function SettingsPage() {
                 <div>
                   <SectionHeading id="appearance" />
                   <GlassCard>
-                    <p className="text-sm font-semibold text-white mb-3">Theme</p>
+                    <p className="text-sm font-semibold text-ink mb-3">Theme</p>
                     <div className="grid grid-cols-3 gap-2 sm:gap-3">
                       {THEMES.map((t) => (
                         <button
@@ -253,7 +253,7 @@ export default function SettingsPage() {
                           className={`flex flex-col items-center gap-2 rounded-xl border-2 p-3 sm:p-4 transition-all ${
                             settings.theme === t.value
                               ? "border-primary bg-primary/10"
-                              : "border-white/10 hover:border-white/20 bg-white/5"
+                              : "border-edge hover:border-edge-strong bg-surface"
                           }`}
                         >
                           <span className="text-xl sm:text-2xl">{t.icon}</span>
@@ -264,7 +264,7 @@ export default function SettingsPage() {
                   </GlassCard>
 
                   <GlassCard className="mt-4">
-                    <p className="text-sm font-semibold text-white mb-3">Accent Color</p>
+                    <p className="text-sm font-semibold text-ink mb-3">Accent Color</p>
                     <div className="flex flex-wrap gap-3">
                       {ACCENTS.map((a) => (
                         <button
@@ -283,12 +283,12 @@ export default function SettingsPage() {
                   </GlassCard>
 
                   <GlassCard className="mt-4">
-                    <p className="text-sm font-semibold text-white mb-1">Language</p>
+                    <p className="text-sm font-semibold text-ink mb-1">Language</p>
                     <p className="text-xs text-secondary mb-3">Select your preferred language</p>
                     <select
                       value={settings.language}
                       onChange={(e) => update("language", e.target.value as Language)}
-                      className="w-full rounded-lg border border-border bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:border-primary appearance-none cursor-pointer"
+                      className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-primary appearance-none cursor-pointer"
                     >
                       {LANGUAGES.map((l) => (
                         <option key={l.value} value={l.value} className="bg-card">
@@ -341,7 +341,7 @@ export default function SettingsPage() {
 
                 <div>
                   <GlassCard>
-                    <p className="text-sm font-semibold text-white mb-1">Compact Mode</p>
+                    <p className="text-sm font-semibold text-ink mb-1">Compact Mode</p>
                     <p className="text-xs text-secondary mb-3">Reduce spacing and padding throughout the UI</p>
                     <Toggle
                       enabled={settings.compactMode}
@@ -412,21 +412,21 @@ export default function SettingsPage() {
                     <div className="space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0 border-b border-white/5 pb-4">
                         <div>
-                          <p className="text-sm font-medium text-white">Name</p>
+                          <p className="text-sm font-medium text-ink">Name</p>
                           <p className="text-xs text-secondary">{user?.displayName || "Not set"}</p>
                         </div>
                         <span className="text-xs text-secondary">Managed by auth provider</span>
                       </div>
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0 border-b border-white/5 pb-4">
                         <div>
-                          <p className="text-sm font-medium text-white">Email</p>
+                          <p className="text-sm font-medium text-ink">Email</p>
                           <p className="text-xs text-secondary break-all">{user?.email || "Not set"}</p>
                         </div>
                         <span className="text-xs text-secondary">Verified: {user?.emailVerified ? "Yes" : "No"}</span>
                       </div>
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0">
                         <div>
-                          <p className="text-sm font-medium text-white">Provider</p>
+                          <p className="text-sm font-medium text-ink">Provider</p>
                           <p className="text-xs text-secondary">
                             {user?.providerData?.[0]?.providerId === "google.com" ? "Google" : "Email / Password"}
                           </p>
@@ -436,7 +436,7 @@ export default function SettingsPage() {
                   </GlassCard>
 
                   <GlassCard className="mt-4">
-                    <p className="text-sm font-semibold text-white mb-1">Change Password</p>
+                    <p className="text-sm font-semibold text-ink mb-1">Change Password</p>
                     <p className="text-xs text-secondary mb-4">We'll send a password reset link to your email</p>
                     <div className="flex flex-col sm:flex-row gap-3">
                       <input
@@ -444,7 +444,7 @@ export default function SettingsPage() {
                         placeholder={user?.email || "your@email.com"}
                         value={passwordEmail}
                         onChange={(e) => setPasswordEmail(e.target.value)}
-                        className="flex-1 min-w-0 rounded-lg border border-border bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:border-primary placeholder:text-white/30"
+                        className="flex-1 min-w-0 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-primary placeholder:text-ink-soft"
                       />
                       <button
                         onClick={handlePasswordReset}
@@ -461,11 +461,11 @@ export default function SettingsPage() {
                   </GlassCard>
 
                   <GlassCard className="mt-4">
-                    <p className="text-sm font-semibold text-white mb-1">Sign Out</p>
+                    <p className="text-sm font-semibold text-ink mb-1">Sign Out</p>
                     <p className="text-xs text-secondary mb-3">Sign out of your account on this device</p>
                     <button
                       onClick={handleLogout}
-                      className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-secondary hover:text-white hover:border-white/20 transition-colors"
+                      className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-secondary hover:text-ink hover:border-edge-strong transition-colors"
                     >
                       Sign Out
                     </button>
@@ -524,14 +524,14 @@ export default function SettingsPage() {
                     />
                     <div className="border-t border-white/5" />
                     <div className="py-3">
-                      <p className="text-sm font-medium text-white">Session Timeout</p>
+                      <p className="text-sm font-medium text-ink">Session Timeout</p>
                       <p className="text-xs text-secondary mb-3">Automatically sign out after inactivity</p>
                       <select
                         value={settings.security.sessionTimeout}
                         onChange={(e) => updateNested<Settings["security"]>("security", "sessionTimeout", Number(e.target.value))}
-                        className="w-full rounded-lg border border-border bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:border-primary appearance-none cursor-pointer"
-                      >
-                        <option value={15} className="bg-card">15 minutes</option>
+className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-primary appearance-none cursor-pointer"
+                        >
+                          <option value={15} className="bg-card">15 minutes</option>
                         <option value={30} className="bg-card">30 minutes</option>
                         <option value={60} className="bg-card">1 hour</option>
                         <option value={120} className="bg-card">2 hours</option>
@@ -553,10 +553,10 @@ export default function SettingsPage() {
                         href="https://github.com/anomalyco/opencode/issues"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3 sm:p-4 hover:border-primary/30 hover:bg-white/[0.07] transition-all"
+                        className="flex items-center justify-between rounded-xl border border-edge bg-surface p-3 sm:p-4 hover:border-primary/30 hover:bg-surface-strong transition-all"
                       >
                         <div>
-                          <p className="text-sm font-medium text-white">Documentation</p>
+                          <p className="text-sm font-medium text-ink">Documentation</p>
                           <p className="text-xs text-secondary">Browse guides and tutorials</p>
                         </div>
                         <span className="text-secondary">→</span>
@@ -565,10 +565,10 @@ export default function SettingsPage() {
                         href="https://github.com/anomalyco/opencode/issues"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3 sm:p-4 hover:border-primary/30 hover:bg-white/[0.07] transition-all"
+                        className="flex items-center justify-between rounded-xl border border-edge bg-surface p-3 sm:p-4 hover:border-primary/30 hover:bg-surface-strong transition-all"
                       >
                         <div>
-                          <p className="text-sm font-medium text-white">Report a Bug</p>
+                          <p className="text-sm font-medium text-ink">Report a Bug</p>
                           <p className="text-xs text-secondary">Found something broken? Let us know</p>
                         </div>
                         <span className="text-secondary">→</span>
@@ -577,10 +577,10 @@ export default function SettingsPage() {
                         href="https://github.com/anomalyco/opencode"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3 sm:p-4 hover:border-primary/30 hover:bg-white/[0.07] transition-all"
+                        className="flex items-center justify-between rounded-xl border border-edge bg-surface p-3 sm:p-4 hover:border-primary/30 hover:bg-surface-strong transition-all"
                       >
                         <div>
-                          <p className="text-sm font-medium text-white">GitHub Repository</p>
+                          <p className="text-sm font-medium text-ink">GitHub Repository</p>
                           <p className="text-xs text-secondary">View source code and contribute</p>
                         </div>
                         <span className="text-secondary">→</span>
@@ -589,7 +589,7 @@ export default function SettingsPage() {
                   </GlassCard>
 
                   <GlassCard className="mt-4">
-                    <p className="text-sm font-semibold text-white mb-1">Keyboard Shortcuts</p>
+                    <p className="text-sm font-semibold text-ink mb-1">Keyboard Shortcuts</p>
                     <p className="text-xs text-secondary mb-3">Navigate faster with these shortcuts</p>
                     <div className="space-y-2">
                       {[
@@ -601,7 +601,7 @@ export default function SettingsPage() {
                           <span className="text-sm text-secondary">{s.action}</span>
                           <div className="flex gap-1">
                             {s.keys.map((k) => (
-                              <kbd key={k} className="rounded-md border border-border bg-white/5 px-2 py-0.5 text-xs text-white font-mono">
+                              <kbd key={k} className="rounded-md border border-border bg-surface px-2 py-0.5 text-xs text-ink font-mono">
                                 {k}
                               </kbd>
                             ))}
@@ -622,11 +622,11 @@ export default function SettingsPage() {
                     {feedbackSent ? (
                       <div className="py-8 text-center">
                         <span className="text-4xl">🎉</span>
-                        <p className="mt-3 text-sm font-medium text-white">Thanks for your feedback!</p>
+                        <p className="mt-3 text-sm font-medium text-ink">Thanks for your feedback!</p>
                         <p className="mt-1 text-xs text-secondary">Your input helps us improve SkillSetAi.</p>
                         <button
                           onClick={() => setFeedbackSent(false)}
-                          className="mt-4 rounded-lg border border-border px-4 py-2 text-xs text-secondary hover:text-white hover:border-white/20 transition-colors"
+                          className="mt-4 rounded-lg border border-border px-4 py-2 text-xs text-secondary hover:text-ink hover:border-edge-strong transition-colors"
                         >
                           Send Another
                         </button>
@@ -634,7 +634,7 @@ export default function SettingsPage() {
                     ) : (
                       <div className="space-y-4">
                         <div>
-                          <p className="text-sm font-medium text-white mb-2">Type</p>
+                          <p className="text-sm font-medium text-ink mb-2">Type</p>
                           <div className="flex flex-wrap gap-2">
                             {([
                               { value: "bug", label: "Bug Report", icon: "🐛" },
@@ -647,7 +647,7 @@ export default function SettingsPage() {
                                 className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                                   feedbackType === t.value
                                     ? "border-primary bg-primary/10 text-primary"
-                                    : "border-white/10 text-secondary hover:text-white hover:border-white/20"
+                                    : "border-edge text-secondary hover:text-ink hover:border-edge-strong"
                                 }`}
                               >
                                 {t.icon} {t.label}
@@ -660,7 +660,7 @@ export default function SettingsPage() {
                           value={feedbackText}
                           onChange={(e) => setFeedbackText(e.target.value)}
                           rows={5}
-                          className="w-full rounded-lg border border-border bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:border-primary resize-none placeholder:text-white/30"
+                          className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-primary resize-none placeholder:text-ink-soft"
                         />
                         <button
                           onClick={handleFeedback}
@@ -718,7 +718,7 @@ export default function SettingsPage() {
             <div className="pt-4 border-t border-white/5">
               <button
                 onClick={resetAll}
-                className="rounded-lg border border-border px-4 py-2 text-xs text-secondary hover:text-white hover:border-white/20 transition-colors"
+                className="rounded-lg border border-border px-4 py-2 text-xs text-secondary hover:text-ink hover:border-edge-strong transition-colors"
               >
                 Reset All Settings
               </button>
@@ -732,14 +732,14 @@ export default function SettingsPage() {
           <GlassCard className="w-full max-w-md border-red-500/30">
             <h3 className="text-lg font-bold text-red-400">Confirm Account Deletion</h3>
             <p className="mt-2 text-sm text-secondary">
-              Type <span className="font-mono font-bold text-white">DELETE</span> to confirm this action.
+              Type <span className="font-mono font-bold text-ink">DELETE</span> to confirm this action.
             </p>
             <input
               type="text"
               placeholder='Type "DELETE"'
               value={deleteConfirm}
               onChange={(e) => setDeleteConfirm(e.target.value)}
-              className="mt-4 w-full rounded-lg border border-border bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:border-red-500 placeholder:text-white/30"
+              className="mt-4 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-red-500 placeholder:text-ink-soft"
               autoFocus
             />
             <div className="mt-4 flex gap-3">
@@ -748,7 +748,7 @@ export default function SettingsPage() {
                   setShowDeleteModal(false);
                   setDeleteConfirm("");
                 }}
-                className="flex-1 rounded-lg border border-border px-4 py-2.5 text-sm text-secondary hover:text-white hover:border-white/20 transition-colors"
+                className="flex-1 rounded-lg border border-border px-4 py-2.5 text-sm text-secondary hover:text-ink hover:border-edge-strong transition-colors"
               >
                 Cancel
               </button>

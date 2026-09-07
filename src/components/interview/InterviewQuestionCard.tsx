@@ -31,7 +31,7 @@ export default function InterviewQuestionCard({
       className={`group relative cursor-pointer rounded-2xl border p-4 text-left transition-all ${
         selected
           ? "border-primary/50 bg-primary/10 shadow-[0_0_24px_rgba(249,115,22,0.15)]"
-          : "border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/[0.07]"
+          : "border-edge bg-surface hover:border-edge-strong hover:bg-surface-strong"
       }`}
     >
       <div className="flex items-start gap-3">
@@ -48,7 +48,7 @@ export default function InterviewQuestionCard({
               {question.difficulty}
             </span>
           </div>
-          <h4 className="mt-2 text-sm font-semibold leading-snug text-white">
+          <h4 className="mt-2 text-sm font-semibold leading-snug text-ink">
             {question.title}
           </h4>
           <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-secondary">
@@ -66,7 +66,7 @@ export default function InterviewQuestionCard({
           className={`shrink-0 rounded-lg p-2 transition-colors ${
             bookmarked
               ? "text-primary"
-              : "text-secondary hover:bg-white/10 hover:text-white"
+              : "text-secondary hover:bg-surface-strong hover:text-ink"
           }`}
         >
           {bookmarked ? (
@@ -82,13 +82,13 @@ export default function InterviewQuestionCard({
           {question.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="rounded-md bg-white/5 px-1.5 py-0.5 text-[10px] font-medium text-zinc-300"
+              className="rounded-md bg-surface px-1.5 py-0.5 text-[10px] font-medium text-ink"
             >
               {tag}
             </span>
           ))}
         </div>
-        <ChevronDownIcon className="h-4 w-4 -rotate-90 text-secondary transition-colors group-hover:text-white" />
+        <ChevronDownIcon className="h-4 w-4 -rotate-90 text-secondary transition-colors group-hover:text-ink" />
       </div>
     </div>
   );

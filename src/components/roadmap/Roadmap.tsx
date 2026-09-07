@@ -61,7 +61,7 @@ export default function Roadmap({ resumeText, targetRole }: RoadmapProps) {
             <RoadIcon className="h-6 w-6" />
           </span>
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white">Career Roadmap</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-ink">Career Roadmap</h2>
             <p className="text-sm text-secondary">
               A week-by-week plan to placement-ready. Pick your pace.
             </p>
@@ -77,7 +77,7 @@ export default function Roadmap({ resumeText, targetRole }: RoadmapProps) {
             <>
               <button
                 onClick={toggleAll}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-secondary transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-edge bg-surface px-3 py-2 text-xs font-medium text-secondary transition-colors hover:text-ink"
               >
                 <ChevronDownIcon className={`h-4 w-4 ${allExpanded ? "rotate-180" : ""}`} />
                 {allExpanded ? "Collapse all" : "Expand all"}
@@ -97,9 +97,9 @@ export default function Roadmap({ resumeText, targetRole }: RoadmapProps) {
 
       {loading && (
         <GlassCard className="flex items-center gap-4 p-6">
-          <div className="h-10 w-10 shrink-0 animate-spin rounded-full border-2 border-white/20 border-t-primary" />
+          <div className="h-10 w-10 shrink-0 animate-spin rounded-full border-2 border-edge-strong border-t-primary" />
           <div>
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-ink">
               Building your {duration}-day roadmap...
             </p>
             <p className="mt-0.5 text-xs text-secondary">
@@ -117,11 +117,11 @@ export default function Roadmap({ resumeText, targetRole }: RoadmapProps) {
       )}
 
       {!loading && !result && !error && (
-        <GlassCard className="border-2 border-dashed border-white/10 p-10 text-center">
+        <GlassCard className="border-2 border-dashed border-edge p-10 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <RoadIcon className="h-6 w-6" />
           </div>
-          <h3 className="mt-4 text-base font-semibold text-white">Plan your next 30–90 days</h3>
+          <h3 className="mt-4 text-base font-semibold text-ink">Plan your next 30–90 days</h3>
           <p className="mx-auto mt-1.5 max-w-md text-sm text-secondary">
             Paste a resume above and this roadmap will auto-generate weekly sprints with topics,
             projects, videos, articles, LeetCode problems, interview questions, and daily goals.
@@ -132,16 +132,16 @@ export default function Roadmap({ resumeText, targetRole }: RoadmapProps) {
       {!loading && result && (
         <div className="space-y-6">
           <GlassCard>
-            <p className="text-sm leading-relaxed text-zinc-200">{result.summary}</p>
+            <p className="text-sm leading-relaxed text-ink">{result.summary}</p>
             <div className="mt-4 flex flex-wrap gap-4 text-xs text-secondary">
               <span>
-                <span className="font-semibold text-white">{result.totalWeeks}</span> weekly sprints
+                <span className="font-semibold text-ink">{result.totalWeeks}</span> weekly sprints
               </span>
               <span>
-                <span className="font-semibold text-white">{result.totalDays}</span> days planned
+                <span className="font-semibold text-ink">{result.totalDays}</span> days planned
               </span>
               <span>
-                <span className="font-semibold text-white">{totalGoalsDone}</span> daily goals done
+                <span className="font-semibold text-ink">{totalGoalsDone}</span> daily goals done
               </span>
             </div>
           </GlassCard>

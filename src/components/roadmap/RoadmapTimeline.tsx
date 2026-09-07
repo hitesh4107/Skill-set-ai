@@ -9,8 +9,8 @@ interface RoadmapTimelineProps {
 
 export default function RoadmapTimeline({ weeks, expanded, onToggle }: RoadmapTimelineProps) {
   return (
-    <ol className="relative ml-3 border-l-2 border-white/10 pl-6 lg:ml-0 lg:border-l-0 lg:pl-0">
-      <span className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-white/10 lg:block" />
+    <ol className="relative ml-3 border-l-2 border-edge pl-6 lg:ml-0 lg:border-l-0 lg:pl-0">
+      <span className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-surface-strong lg:block" />
 
       {weeks.map((plan, index) => {
         const isLeft = index % 2 === 0;

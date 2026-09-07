@@ -18,14 +18,14 @@ export default function MissingSkillsList({ skills, categories }: MissingSkillsL
         return (
           <li
             key={skill.name}
-            className="rounded-xl border border-white/5 bg-white/5 p-4 transition-colors hover:border-white/20"
+            className="rounded-xl border border-white/5 bg-surface p-4 transition-colors hover:border-edge-strong"
           >
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: category?.color || "#f97316" }}
               />
-              <p className="text-sm font-semibold text-white">{skill.name}</p>
+              <p className="text-sm font-semibold text-ink">{skill.name}</p>
               <span className="text-[10px] text-secondary">{category?.label}</span>
 
               <div className="ml-auto flex flex-wrap items-center gap-1.5">
@@ -35,7 +35,7 @@ export default function MissingSkillsList({ skills, categories }: MissingSkillsL
                 <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${DIFFICULTY_BADGE[skill.difficulty]}`}>
                   {difficultyLabel(skill.difficulty)}
                 </span>
-                <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-secondary">
+                <span className="rounded-full border border-edge bg-surface px-2 py-0.5 text-[10px] font-medium text-secondary">
                   {skill.learningTime} to learn
                 </span>
               </div>

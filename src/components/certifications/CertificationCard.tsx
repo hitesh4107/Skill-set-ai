@@ -37,7 +37,7 @@ export default function CertificationCard({ certification }: CertificationCardPr
       <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-secondary">
         {provider.name}
       </p>
-      <h3 className="mt-1 text-base font-semibold leading-snug text-white">
+      <h3 className="mt-1 text-base font-semibold leading-snug text-ink">
         {certification.name}
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-secondary line-clamp-3">
@@ -45,7 +45,7 @@ export default function CertificationCard({ certification }: CertificationCardPr
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-200">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-edge bg-surface px-2.5 py-1 text-[11px] font-medium text-ink">
           <ClockIcon className="h-3.5 w-3.5 text-primary" />
           {certification.duration}
         </span>
@@ -60,7 +60,7 @@ export default function CertificationCard({ certification }: CertificationCardPr
         {certification.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[10px] font-medium text-zinc-300"
+            className="rounded-md border border-edge bg-surface px-2 py-1 text-[10px] font-medium text-ink"
           >
             {tag}
           </span>

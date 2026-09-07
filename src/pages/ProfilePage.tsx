@@ -159,7 +159,7 @@ export default function ProfilePage() {
   const earnedBadges = badges.filter((b) => b.earnedAt);
 
   return (
-    <div className="dashboard-bg min-h-screen text-white">
+    <div className="dashboard-bg min-h-screen text-ink">
       <DashboardHeader />
 
       <main className="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-8">
@@ -189,7 +189,7 @@ export default function ProfilePage() {
               </div>
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-card border border-border text-secondary hover:text-white transition-colors"
+                className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-card border border-border text-secondary hover:text-ink transition-colors"
                 aria-label="Change profile picture"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -213,13 +213,13 @@ export default function ProfilePage() {
                     type="text"
                     value={nameValue}
                     onChange={(e) => setNameValue(e.target.value)}
-                    className="rounded-lg border border-border bg-white/5 px-3 py-1.5 text-lg font-bold text-white outline-none focus:border-primary"
+                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-lg font-bold text-ink outline-none focus:border-primary"
                     autoFocus
                   />
                   <button onClick={handleSaveName} className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-hover">
                     Save
                   </button>
-                  <button onClick={() => setEditingName(false)} className="text-xs text-secondary hover:text-white">
+                  <button onClick={() => setEditingName(false)} className="text-xs text-secondary hover:text-ink">
                     Cancel
                   </button>
                 </div>
@@ -240,19 +240,19 @@ export default function ProfilePage() {
                     value={bioValue}
                     onChange={(e) => setBioValue(e.target.value)}
                     placeholder="Write a short bio..."
-                    className="rounded-lg border border-border bg-white/5 px-3 py-1.5 text-sm text-white outline-none focus:border-primary flex-1"
+                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-ink outline-none focus:border-primary flex-1"
                     autoFocus
                   />
                   <button onClick={handleSaveBio} className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-hover">
                     Save
                   </button>
-                  <button onClick={() => setEditingBio(false)} className="text-xs text-secondary hover:text-white">
+                  <button onClick={() => setEditingBio(false)} className="text-xs text-secondary hover:text-ink">
                     Cancel
                   </button>
                 </div>
               ) : (
                 <p
-                  className="mt-2 text-sm text-secondary cursor-pointer hover:text-white transition-colors"
+                  className="mt-2 text-sm text-secondary cursor-pointer hover:text-ink transition-colors"
                   onClick={() => { setBioValue(bio); setEditingBio(true); }}
                 >
                   {bio || "Click to add a bio..."}
@@ -275,7 +275,7 @@ export default function ProfilePage() {
               <div className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-orange-400 via-primary to-amber-500">
                 {streak}
               </div>
-              <p className="mt-1 text-sm font-medium text-white">day streak</p>
+              <p className="mt-1 text-sm font-medium text-ink">day streak</p>
               <p className="mt-1 text-xs text-secondary">Best: {bestStreak} days</p>
               <div className="mt-3 flex justify-center gap-1">
                 {Array.from({ length: 7 }).map((_, i) => (
@@ -286,7 +286,7 @@ export default function ProfilePage() {
                         ? "bg-primary/80"
                         : i === 6
                           ? "bg-primary ring-2 ring-primary/30"
-                          : "bg-white/5"
+                          : "bg-surface"
                     }`}
                   />
                 ))}
@@ -298,7 +298,7 @@ export default function ProfilePage() {
                   <ChartLineIcon className="h-5 w-5" />
                 </span>
               </div>
-              <p className="text-3xl font-bold text-white tabular-nums">{Math.round(weeklyTotal)}</p>
+              <p className="text-3xl font-bold text-ink tabular-nums">{Math.round(weeklyTotal)}</p>
               <p className="text-xs text-secondary">hours this week</p>
               <span className="mt-1 rounded-full bg-green-500/10 px-2 py-0.5 text-[10px] font-semibold text-green-400">
                 +18% ↑
@@ -314,7 +314,7 @@ export default function ProfilePage() {
                 <ChartLineIcon className="h-5 w-5" />
               </span>
               <div>
-                <h3 className="text-base font-semibold text-white">Weekly Progress</h3>
+                <h3 className="text-base font-semibold text-ink">Weekly Progress</h3>
                 <p className="text-xs text-secondary">Your learning hours this week</p>
               </div>
             </div>
@@ -328,12 +328,12 @@ export default function ProfilePage() {
               <FolderIcon className="h-5 w-5" />
             </span>
             <div>
-              <h3 className="text-base font-semibold text-white">Resume History</h3>
+              <h3 className="text-base font-semibold text-ink">Resume History</h3>
               <p className="text-xs text-secondary">{resumeHistory.length} resume{resumeHistory.length !== 1 ? "s" : ""} uploaded</p>
             </div>
           </div>
           {resumeHistory.length === 0 ? (
-            <GlassCard className="border-2 border-dashed border-white/10 p-8 text-center">
+            <GlassCard className="border-2 border-dashed border-edge p-8 text-center">
               <p className="text-sm text-secondary">No resumes uploaded yet.</p>
             </GlassCard>
           ) : (
@@ -342,7 +342,7 @@ export default function ProfilePage() {
                 <GlassCard key={item.id} hover className="flex items-center gap-4">
                   <span className="text-2xl">{fileIcon(item.type)}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-white truncate">{item.name}</p>
+                    <p className="text-sm font-medium text-ink truncate">{item.name}</p>
                     <p className="text-xs text-secondary">{item.sizeLabel} · {formatDate(item.uploadedAt)}</p>
                   </div>
                 </GlassCard>
@@ -357,7 +357,7 @@ export default function ProfilePage() {
               <BadgeIcon className="h-5 w-5" />
             </span>
             <div>
-              <h3 className="text-base font-semibold text-white">Achievements</h3>
+              <h3 className="text-base font-semibold text-ink">Achievements</h3>
               <p className="text-xs text-secondary">{earnedAchievements.length} of {achievements.length} unlocked</p>
             </div>
           </div>
@@ -369,7 +369,7 @@ export default function ProfilePage() {
                 className={`flex flex-col items-center text-center ${a.earnedAt ? "" : "opacity-40 grayscale"}`}
               >
                 <span className="text-3xl mb-2">{a.icon}</span>
-                <p className="text-sm font-semibold text-white">{a.title}</p>
+                <p className="text-sm font-semibold text-ink">{a.title}</p>
                 <p className="text-[11px] text-secondary mt-1">{a.description}</p>
                 {a.earnedAt && (
                   <span className="mt-2 rounded-full bg-green-500/10 px-2 py-0.5 text-[10px] font-medium text-green-400">
@@ -387,12 +387,12 @@ export default function ProfilePage() {
               <BriefcaseIcon className="h-5 w-5" />
             </span>
             <div>
-              <h3 className="text-base font-semibold text-white">Completed Projects</h3>
+              <h3 className="text-base font-semibold text-ink">Completed Projects</h3>
               <p className="text-xs text-secondary">{projects.length} project{projects.length !== 1 ? "s" : ""}</p>
             </div>
             <button
               onClick={() => setShowAddProject(!showAddProject)}
-              className="ml-auto rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-secondary hover:text-white hover:border-white/20 transition-colors"
+              className="ml-auto rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-secondary hover:text-ink hover:border-edge-strong transition-colors"
             >
               + Add
             </button>
@@ -405,27 +405,27 @@ export default function ProfilePage() {
                   placeholder="Project name"
                   value={newProject.name}
                   onChange={(e) => setNewProject({ ...newProject, name: e.target.value })}
-                  className="w-full rounded-lg border border-border bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-primary"
+                  className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                 />
                 <input
                   type="text"
                   placeholder="Description"
                   value={newProject.description}
                   onChange={(e) => setNewProject({ ...newProject, description: e.target.value })}
-                  className="w-full rounded-lg border border-border bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-primary"
+                  className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                 />
                 <input
                   type="text"
                   placeholder="Skills (comma-separated)"
                   value={newProject.skills}
                   onChange={(e) => setNewProject({ ...newProject, skills: e.target.value })}
-                  className="w-full rounded-lg border border-border bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-primary"
+                  className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                 />
                 <div className="flex gap-2">
                   <button onClick={handleAddProject} className="rounded-lg bg-primary px-4 py-1.5 text-xs font-semibold text-white hover:bg-primary-hover">
                     Add Project
                   </button>
-                  <button onClick={() => setShowAddProject(false)} className="text-xs text-secondary hover:text-white">
+                  <button onClick={() => setShowAddProject(false)} className="text-xs text-secondary hover:text-ink">
                     Cancel
                   </button>
                 </div>
@@ -433,7 +433,7 @@ export default function ProfilePage() {
             </GlassCard>
           )}
           {projects.length === 0 && !showAddProject ? (
-            <GlassCard className="border-2 border-dashed border-white/10 p-8 text-center">
+            <GlassCard className="border-2 border-dashed border-edge p-8 text-center">
               <p className="text-sm text-secondary">No projects yet. Add your completed projects!</p>
             </GlassCard>
           ) : (
@@ -444,12 +444,12 @@ export default function ProfilePage() {
                     <CheckIcon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-white">{p.name}</p>
+                    <p className="text-sm font-medium text-ink">{p.name}</p>
                     {p.description && <p className="text-xs text-secondary mt-1">{p.description}</p>}
                     {p.skills.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {p.skills.map((s) => (
-                          <span key={s} className="rounded-full bg-white/5 border border-white/10 px-2 py-0.5 text-[10px] text-secondary">
+                          <span key={s} className="rounded-full bg-surface border border-edge px-2 py-0.5 text-[10px] text-secondary">
                             {s}
                           </span>
                         ))}
@@ -474,12 +474,12 @@ export default function ProfilePage() {
               <BookIcon className="h-5 w-5" />
             </span>
             <div>
-              <h3 className="text-base font-semibold text-white">Completed Certifications</h3>
+              <h3 className="text-base font-semibold text-ink">Completed Certifications</h3>
               <p className="text-xs text-secondary">{certifications.length} certification{certifications.length !== 1 ? "s" : ""}</p>
             </div>
             <button
               onClick={() => setShowAddCert(!showAddCert)}
-              className="ml-auto rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-secondary hover:text-white hover:border-white/20 transition-colors"
+              className="ml-auto rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-secondary hover:text-ink hover:border-edge-strong transition-colors"
             >
               + Add
             </button>
@@ -492,20 +492,20 @@ export default function ProfilePage() {
                   placeholder="Certification name"
                   value={newCert.name}
                   onChange={(e) => setNewCert({ ...newCert, name: e.target.value })}
-                  className="w-full rounded-lg border border-border bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-primary"
+                  className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                 />
                 <input
                   type="text"
                   placeholder="Provider (e.g., AWS, Google)"
                   value={newCert.provider}
                   onChange={(e) => setNewCert({ ...newCert, provider: e.target.value })}
-                  className="w-full rounded-lg border border-border bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-primary"
+                  className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                 />
                 <div className="flex gap-2">
                   <button onClick={handleAddCert} className="rounded-lg bg-primary px-4 py-1.5 text-xs font-semibold text-white hover:bg-primary-hover">
                     Add Certification
                   </button>
-                  <button onClick={() => setShowAddCert(false)} className="text-xs text-secondary hover:text-white">
+                  <button onClick={() => setShowAddCert(false)} className="text-xs text-secondary hover:text-ink">
                     Cancel
                   </button>
                 </div>
@@ -513,7 +513,7 @@ export default function ProfilePage() {
             </GlassCard>
           )}
           {certifications.length === 0 && !showAddCert ? (
-            <GlassCard className="border-2 border-dashed border-white/10 p-8 text-center">
+            <GlassCard className="border-2 border-dashed border-edge p-8 text-center">
               <p className="text-sm text-secondary">No certifications yet. Add your completed certifications!</p>
             </GlassCard>
           ) : (
@@ -526,7 +526,7 @@ export default function ProfilePage() {
                     </svg>
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-white">{c.name}</p>
+                    <p className="text-sm font-medium text-ink">{c.name}</p>
                     <p className="text-xs text-secondary">{c.provider} · {formatDate(c.completedAt)}</p>
                   </div>
                   <button onClick={() => removeCertification(c.id)} className="shrink-0 text-secondary hover:text-red-400 transition-colors" aria-label="Remove certification">
@@ -546,7 +546,7 @@ export default function ProfilePage() {
               <BadgeIcon className="h-5 w-5" />
             </span>
             <div>
-              <h3 className="text-base font-semibold text-white">Badges</h3>
+              <h3 className="text-base font-semibold text-ink">Badges</h3>
               <p className="text-xs text-secondary">{earnedBadges.length} of {badges.length} collected</p>
             </div>
           </div>
@@ -559,7 +559,7 @@ export default function ProfilePage() {
               >
                 <span className="text-2xl">{b.icon}</span>
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-white">{b.title}</p>
+                  <p className="text-sm font-semibold text-ink">{b.title}</p>
                   <p className="text-[11px] text-secondary">{b.description}</p>
                 </div>
               </GlassCard>
@@ -573,26 +573,26 @@ export default function ProfilePage() {
               <UserIcon className="h-5 w-5" />
             </span>
             <div>
-              <h3 className="text-base font-semibold text-white">Account Details</h3>
+              <h3 className="text-base font-semibold text-ink">Account Details</h3>
               <p className="text-xs text-secondary">Your account information</p>
             </div>
           </div>
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <span className="text-sm text-secondary">Name</span>
-              <span className="text-sm text-white">{user?.displayName || "—"}</span>
+              <span className="text-sm text-ink">{user?.displayName || "—"}</span>
             </div>
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <span className="text-sm text-secondary">Email</span>
-              <span className="text-sm text-white">{user?.email || "—"}</span>
+              <span className="text-sm text-ink">{user?.email || "—"}</span>
             </div>
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <span className="text-sm text-secondary">Account ID</span>
-              <span className="text-sm text-white font-mono text-xs">{user?.uid || "—"}</span>
+              <span className="text-sm text-ink font-mono text-xs">{user?.uid || "—"}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-sm text-secondary">Provider</span>
-              <span className="text-sm text-white">
+              <span className="text-sm text-ink">
                 {user?.providerData?.[0]?.providerId === "google.com" ? "Google" : "Email / Password"}
               </span>
             </div>

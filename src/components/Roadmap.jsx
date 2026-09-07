@@ -30,7 +30,7 @@ export default function Roadmap({ resumeText }) {
               <div className="space-y-3">
                 {weeks.map((w, i) => (
                   <div key={i} className="rounded-xl border border-border bg-card p-4">
-                    <h4 className="text-sm font-semibold text-white mb-1">{w.week}</h4>
+                    <h4 className="text-sm font-semibold text-ink mb-1">{w.week}</h4>
                     <p className="text-xs text-primary mb-2"><strong>Focus:</strong> {w.focus}</p>
                     <ul className="space-y-1 mb-2">
                       {w.actions?.map((a, j) => (

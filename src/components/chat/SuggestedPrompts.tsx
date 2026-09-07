@@ -66,13 +66,13 @@ export default function SuggestedPrompts({ onSend }: SuggestedPromptsProps) {
           <button
             key={item.label}
             onClick={() => onSend(item.prompt)}
-            className="group flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 text-left transition-all hover:border-primary/40 hover:bg-white/[0.08]"
+            className="group flex items-start gap-3 rounded-2xl border border-edge bg-surface p-4 text-left transition-all hover:border-primary/40 hover:bg-surface-strong"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary transition-colors group-hover:bg-primary/25">
               {item.icon}
             </span>
             <span>
-              <span className="block text-sm font-semibold text-white">{item.label}</span>
+              <span className="block text-sm font-semibold text-ink">{item.label}</span>
               <span className="mt-0.5 block text-xs text-secondary">{item.description}</span>
             </span>
           </button>

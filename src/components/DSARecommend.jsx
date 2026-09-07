@@ -23,12 +23,12 @@ export default function DSARecommend({ resumeText }) {
       {data?.recommendations && (
         <div className="rounded-xl border border-border bg-card p-6 space-y-6">
           <div>
-            <h3 className="text-sm font-semibold text-white mb-3">Key Topics</h3>
+            <h3 className="text-sm font-semibold text-ink mb-3">Key Topics</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {data.recommendations.topics?.map((t, i) => (
                 <div key={i} className="rounded-lg border border-border p-3">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-medium text-white">{t.topic}</span>
+                    <span className="text-sm font-medium text-ink">{t.topic}</span>
                     <span className={`text-xs font-medium px-2 py-0.5 rounded ${
                       t.importance === "high" ? "bg-red-500/20 text-red-400" :
                       t.importance === "medium" ? "bg-amber-500/20 text-amber-400" :
@@ -42,7 +42,7 @@ export default function DSARecommend({ resumeText }) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-white mb-3">Practice Plan</h3>
+            <h3 className="text-sm font-semibold text-ink mb-3">Practice Plan</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {data.recommendations.practicePlan?.map((w, i) => (
                 <div key={i} className="rounded-lg border border-border p-3">
@@ -55,7 +55,7 @@ export default function DSARecommend({ resumeText }) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-white mb-3">Resources</h3>
+            <h3 className="text-sm font-semibold text-ink mb-3">Resources</h3>
             <ul className="space-y-2">
               {data.recommendations.resources?.map((r, i) => (
                 <li key={i}>

@@ -51,7 +51,7 @@ export default function FileDropzone({ onFileSelected, disabled }) {
           </svg>
         </div>
 
-        <p className="text-base font-semibold text-white">
+        <p className="text-base font-semibold text-ink">
           {dragOver ? "Drop your resume here" : "Drag & drop your resume"}
         </p>
         <p className="mt-2 text-sm text-secondary">

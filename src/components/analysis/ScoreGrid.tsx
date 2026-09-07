@@ -64,7 +64,7 @@ function ScoreGauge({ label, value, hint }: GaugeProps) {
           </text>
         </svg>
       </div>
-      <h4 className="mt-4 text-sm font-semibold text-white">{label}</h4>
+      <h4 className="mt-4 text-sm font-semibold text-ink">{label}</h4>
       <p className="mt-1 text-xs text-secondary">{hint}</p>
     </div>
   );

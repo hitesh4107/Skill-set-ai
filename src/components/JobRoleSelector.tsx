@@ -24,7 +24,7 @@ export default function JobRoleSelector({ value, onChange }: JobRoleSelectorProp
   return (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-semibold text-white mb-1">Target Job Role</label>
+        <label className="block text-sm font-semibold text-ink mb-1">Target Job Role</label>
         <p className="text-xs text-secondary mb-3">
           Select a role to personalize your analysis, roadmap, skill gaps, and project recommendations.
         </p>
@@ -33,7 +33,7 @@ export default function JobRoleSelector({ value, onChange }: JobRoleSelectorProp
           placeholder="Search roles (e.g. Frontend, Data Scientist, DevOps...)"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-xl border border-border bg-white/5 px-4 py-3 text-sm text-white outline-none focus:border-primary placeholder:text-white/30"
+          className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-ink outline-none focus:border-primary placeholder:text-secondary"
         />
       </div>
 
@@ -45,7 +45,7 @@ export default function JobRoleSelector({ value, onChange }: JobRoleSelectorProp
             className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
               activeCategory === cat
                 ? "border-primary bg-primary/15 text-primary"
-                : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                : "border-edge bg-surface text-secondary hover:text-ink"
             }`}
           >
             {cat}
@@ -68,7 +68,7 @@ export default function JobRoleSelector({ value, onChange }: JobRoleSelectorProp
           <p className="text-xs text-secondary mt-1">{selectedRole.description}</p>
           <div className="flex flex-wrap gap-1.5 mt-2">
             {selectedRole.keySkills.map((skill) => (
-              <span key={skill} className="rounded-full bg-white/5 border border-white/10 px-2 py-0.5 text-[10px] text-secondary">
+              <span key={skill} className="rounded-full bg-surface border border-edge px-2 py-0.5 text-[10px] text-secondary">
                 {skill}
               </span>
             ))}
@@ -86,19 +86,19 @@ function RoleCard({ role, selected, onSelect }: { role: JobRole; selected: boole
       className={`flex flex-col items-start rounded-xl border-2 p-4 text-left transition-all ${
         selected
           ? "border-primary bg-primary/10"
-          : "border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/[0.07]"
+          : "border-edge bg-surface hover:border-edge-strong hover:bg-surface-strong"
       }`}
     >
-      <p className="text-sm font-semibold text-white">{role.title}</p>
+      <p className="text-sm font-semibold text-ink">{role.title}</p>
       <p className="text-[11px] text-secondary mt-0.5 line-clamp-2">{role.description}</p>
       <div className="flex flex-wrap gap-1 mt-2">
         {role.keySkills.slice(0, 3).map((s) => (
-          <span key={s} className="rounded bg-white/10 px-1.5 py-0.5 text-[9px] text-secondary">
+          <span key={s} className="rounded bg-surface-strong px-1.5 py-0.5 text-[9px] text-secondary">
             {s}
           </span>
         ))}
         {role.keySkills.length > 3 && (
-          <span className="rounded bg-white/10 px-1.5 py-0.5 text-[9px] text-secondary">
+          <span className="rounded bg-surface-strong px-1.5 py-0.5 text-[9px] text-secondary">
             +{role.keySkills.length - 3}
           </span>
         )}

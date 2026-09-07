@@ -15,7 +15,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           <Link
             to="/"
-            className="flex items-center gap-2 text-white font-semibold text-lg tracking-tight"
+            className="flex items-center gap-2 text-ink font-semibold text-lg tracking-tight"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white text-sm font-bold">
               S
@@ -28,7 +28,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-secondary hover:text-white transition-colors"
+                className="text-sm text-secondary hover:text-ink transition-colors"
               >
                 {link.label}
               </a>
@@ -42,7 +42,7 @@ export default function Navbar() {
           </div>
 
           <button
-            className="md:hidden text-white p-2"
+            className="md:hidden text-ink p-2"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
@@ -65,7 +65,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block text-sm text-secondary hover:text-white transition-colors"
+                className="block text-sm text-secondary hover:text-ink transition-colors"
               >
                 {link.label}
               </a>

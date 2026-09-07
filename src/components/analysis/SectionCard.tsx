@@ -28,7 +28,7 @@ export default function SectionCard({
           </span>
         )}
         <div>
-          <h3 className="text-base font-semibold text-white">{title}</h3>
+          <h3 className="text-base font-semibold text-ink">{title}</h3>
           {subtitle && <p className="mt-0.5 text-xs text-secondary">{subtitle}</p>}
         </div>
       </header>

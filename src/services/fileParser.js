@@ -39,7 +39,7 @@ async function loadParserModule() {
 export function preloadPdfParser() {
   return loadParserModule().then((module) => {
     if (workerUrl && !workerPromise) {
-      workerPromise = new Worker(workerUrl);
+      workerPromise = new Worker(workerUrl, { type: "module" });
       module.GlobalWorkerOptions.workerPort = workerPromise;
     }
   });
@@ -67,7 +67,7 @@ export async function extractTextFromPdf(file, parsedId, onProgress) {
   const pdfjsLib = await loadParserModule();
 
   if (workerUrl && !workerPromise) {
-    workerPromise = new Worker(workerUrl);
+    workerPromise = new Worker(workerUrl, { type: "module" });
     pdfjsLib.GlobalWorkerOptions.workerPort = workerPromise;
   }
 
@@ -79,6 +79,10 @@ export async function extractTextFromPdf(file, parsedId, onProgress) {
     data: arrayBuffer,
     disableAutoFetch: true,
     disableStream: true,
+    disableFontFace: true,
+    isEvalSupported: false,
+    enableXfa: false,
+    useSystemFonts: false,
   }).promise;
 
   const totalPages = pdf.numPages;
@@ -87,7 +91,7 @@ export async function extractTextFromPdf(file, parsedId, onProgress) {
   let text = "";
   for (let pageNumber = 1; pageNumber <= totalPages; pageNumber += 1) {
     const page = await pdf.getPage(pageNumber);
-    const content = await page.getTextContent();
+    const content = await page.getTextContent({ includeMarkedContent: false });
     const pageText = content.items.map((item) => item.str).join(" ");
     text += `\n--- Page ${pageNumber} ---\n${pageText}`;
 

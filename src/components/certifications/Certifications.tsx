@@ -24,7 +24,7 @@ export default function Certifications() {
             <BadgeIcon className="h-6 w-6" />
           </span>
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white">Certifications</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-ink">Certifications</h2>
             <p className="text-sm text-secondary">
               {CERTIFICATIONS.length} credentials from the world's top training providers.
             </p>
@@ -39,13 +39,13 @@ export default function Certifications() {
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
               filter === "all"
                 ? "border-primary bg-primary/15 text-primary"
-                : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                : "border-edge bg-surface text-secondary hover:text-ink"
             }`}
           >
             All
             <span
               className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
-                filter === "all" ? "bg-primary/20 text-primary" : "bg-white/10 text-secondary"
+                filter === "all" ? "bg-primary/20 text-primary" : "bg-surface-strong text-secondary"
               }`}
             >
               {CERTIFICATIONS.length}
@@ -63,14 +63,14 @@ export default function Certifications() {
                 className={`inline-flex items-center gap-2 rounded-full border py-1 pr-3.5 pl-1 text-xs font-medium transition-colors ${
                   active
                     ? "border-primary bg-primary/15 text-white"
-                    : "border-white/10 bg-white/5 text-secondary hover:text-white"
+                    : "border-edge bg-surface text-secondary hover:text-ink"
                 }`}
               >
                 <ProviderLogo provider={provider} size="sm" />
                 {provider.name}
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
-                    active ? "bg-primary/20 text-primary" : "bg-white/10 text-secondary"
+                    active ? "bg-primary/20 text-primary" : "bg-surface-strong text-secondary"
                   }`}
                 >
                   {countFor(provider.id)}

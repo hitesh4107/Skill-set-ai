@@ -48,13 +48,13 @@ export default function ImprovementsCard({ improvements }: ImprovementsCardProps
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-xs font-bold text-primary">
                   {index + 1}
                 </span>
-                <span className="rounded-md bg-card px-2 py-0.5 text-[11px] font-semibold text-white border border-border">
+                <span className="rounded-md bg-card px-2 py-0.5 text-[11px] font-semibold text-ink border border-border">
                   {improvement.section}
                 </span>
               </div>
               <PriorityBadge priority={improvement.priority} />
             </div>
-            <p className="mt-3 text-sm font-medium text-white">{improvement.issue}</p>
+            <p className="mt-3 text-sm font-medium text-ink">{improvement.issue}</p>
             <p className="mt-1.5 text-xs leading-relaxed text-secondary">
               {improvement.suggestion}
             </p>

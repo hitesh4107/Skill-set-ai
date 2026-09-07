@@ -33,7 +33,7 @@ export default function SkillsGap({ resumeText }) {
               { label: "Gaps to Fill", items: gap.data.gaps, color: "text-amber-400" },
             ].map((group) => (
               <div key={group.label} className="rounded-lg border border-border p-3">
-                <h4 className="text-sm font-semibold text-white mb-2">{group.label}</h4>
+                <h4 className="text-sm font-semibold text-ink mb-2">{group.label}</h4>
                 {group.items?.length ? (
                   <ul className="space-y-1">
                     {group.items.map((item, i) => (
@@ -70,7 +70,7 @@ export default function SkillsGap({ resumeText }) {
             {missing.data.missingSkills.map((item, i) => (
               <div key={i} className="rounded-xl border border-border bg-card p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-semibold text-sm text-white">{item.skill}</span>
+                  <span className="font-semibold text-sm text-ink">{item.skill}</span>
                   <span className={`text-xs font-medium px-2 py-0.5 rounded ${
                     item.importance === "high" ? "bg-red-500/20 text-red-400" :
                     item.importance === "medium" ? "bg-amber-500/20 text-amber-400" :

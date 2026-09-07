@@ -16,13 +16,13 @@ export function renderInline(text: string): ReactNode[] {
     }
     if (code) {
       nodes.push(
-        <code key={key++} className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.85em] text-primary">
+        <code key={key++} className="rounded bg-surface-strong px-1.5 py-0.5 font-mono text-[0.85em] text-primary">
           {code.slice(1, -1)}
         </code>
       );
     } else if (bold) {
       nodes.push(
-        <strong key={key++} className="font-semibold text-white">
+        <strong key={key++} className="font-semibold text-ink">
           {renderInline(bold.slice(2, -2))}
         </strong>
       );
@@ -87,10 +87,10 @@ export function renderMarkdown(markdown: string): ReactNode {
     if (heading) {
       const level = heading[1].length;
       const classes: Record<number, string> = {
-        1: "text-xl font-bold text-white",
-        2: "text-lg font-semibold text-white",
-        3: "text-base font-semibold text-white",
-        4: "text-sm font-semibold text-white",
+        1: "text-xl font-bold text-ink",
+        2: "text-lg font-semibold text-ink",
+        3: "text-base font-semibold text-ink",
+        4: "text-sm font-semibold text-ink",
       };
       blocks.push(
         <p key={key++} className={classes[level] ?? classes[4]}>
@@ -108,7 +108,7 @@ export function renderMarkdown(markdown: string): ReactNode {
         i += 1;
       }
       blocks.push(
-        <ul key={key++} className="my-1 list-disc space-y-1.5 pl-5 text-sm text-zinc-200">
+        <ul key={key++} className="my-1 list-disc space-y-1.5 pl-5 text-sm text-ink">
           {items.map((item, index) => (
             <li key={index}>{renderInline(item)}</li>
           ))}
@@ -124,7 +124,7 @@ export function renderMarkdown(markdown: string): ReactNode {
         i += 1;
       }
       blocks.push(
-        <ol key={key++} className="my-1 list-decimal space-y-1.5 pl-5 text-sm text-zinc-200">
+        <ol key={key++} className="my-1 list-decimal space-y-1.5 pl-5 text-sm text-ink">
           {items.map((item, index) => (
             <li key={index}>{renderInline(item)}</li>
           ))}
@@ -142,7 +142,7 @@ export function renderMarkdown(markdown: string): ReactNode {
       blocks.push(
         <blockquote
           key={key++}
-          className="border-l-2 border-primary/60 py-0.5 pr-2 pl-3 text-sm text-zinc-300 italic"
+          className="border-l-2 border-primary/60 py-0.5 pr-2 pl-3 text-sm text-ink italic"
         >
           {renderInline(quoted.join(" "))}
         </blockquote>
@@ -165,13 +165,13 @@ export function renderMarkdown(markdown: string): ReactNode {
     }
     if (paragraph.length > 0) {
       blocks.push(
-        <p key={key++} className="text-sm leading-relaxed text-zinc-200">
+        <p key={key++} className="text-sm leading-relaxed text-ink">
           {renderInline(paragraph.join(" "))}
         </p>
       );
     } else {
       blocks.push(
-        <p key={key++} className="text-sm leading-relaxed text-zinc-200">
+        <p key={key++} className="text-sm leading-relaxed text-ink">
           {line}
         </p>
       );

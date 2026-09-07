@@ -7,7 +7,7 @@ export default function SuccessAnimation({ label = "Upload Complete" }) {
           <path className="success-checkmark" fill="none" d="M14 27l8 8 16-16" />
         </svg>
       </div>
-      <p className="mt-6 text-lg font-semibold text-white">{label}</p>
+      <p className="mt-6 text-lg font-semibold text-ink">{label}</p>
       <p className="mt-1 text-sm text-secondary">Your resume is ready for analysis.</p>
     </div>
   );
