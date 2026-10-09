@@ -1,4 +1,31 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap');
+
+@tailwindcss;
+
+/*
+  The rest of the tailwind config is injected by the Vite plugin.
+  Below is the theme configuration - keep it intact.
+*/
+
+/*
+@theme {
+  --color-bg-main: #0f1117;
+  --color-card: #1a1d26;
+  --color-primary: #f97316;
+  --color-primary-hover: #fb923c;
+  --color-secondary: #a1a1aa;
+  --color-border: #27272a;
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-edge: var(--edge);
+  --color-edge-strong: var(--edge-strong);
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+*/
 
 @theme {
   --color-bg-main: #0f1117;
@@ -27,22 +54,41 @@
   --edge-strong: rgba(255, 255, 255, 0.2);
 }
 
-html {
-  scroll-behavior: smooth;
+.font-sora {
+  font-family: "Sora", sans-serif;
+}
+
+.font-inter {
+  font-family: "Inter", sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Sora", sans-serif;
 }
 
 body {
-  margin: 0;
-  background-color: var(--color-bg-main);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: "Inter", sans-serif;
 }
 
-*,
-*::before,
-*::after {
+/* Keep the rest of the existing CSS */
+@import "tailwindcss";
+
+/* If tailwind hasn't loaded the fonts yet, we use font-display */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+}
+
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap');
+}
+
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -113,44 +159,3 @@ body {
     transform: translateX(100%);
   }
 }
-
-html.light-mode {
-  --color-bg-main: #f8f9fa;
-  --color-card: #ffffff;
-  --color-secondary: #6b7280;
-  --color-border: #e5e7eb;
-}
-
-html.light-mode:root {
-  --ink: #111827;
-  --ink-soft: #374151;
-  --surface: rgba(17, 24, 39, 0.04);
-  --surface-strong: rgba(17, 24, 39, 0.08);
-  --edge: rgba(17, 24, 39, 0.1);
-  --edge-strong: rgba(17, 24, 39, 0.16);
-}
-
-html.light-mode body {
-  color: #111827;
-}
-
-html.light-mode .glass {
-  background: rgba(255, 255, 255, 0.7);
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-html.light-mode .dashboard-bg {
-  background:
-    radial-gradient(60rem 40rem at 85% -10%, rgba(249, 115, 22, 0.06), transparent 60%),
-    radial-gradient(50rem 35rem at -10% 20%, rgba(56, 189, 248, 0.04), transparent 60%),
-    #f8f9fa;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-

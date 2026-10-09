@@ -10,8 +10,6 @@ import CertificationsPage from "./pages/CertificationsPage";
 import InterviewPrepPage from "./pages/InterviewPrepPage";
 import LeetCodePage from "./pages/LeetCodePage";
 import ProfilePage from "./pages/ProfilePage";
-import SettingsPage from "./pages/SettingsPage";
-
 export default function App() {
   return (
     <BrowserRouter>
@@ -68,15 +66,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/settings"
-            element={
-              <ProtectedRoute>
-                <SettingsPage />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
+          </Routes>
       </AuthProvider>
     </BrowserRouter>
   );

@@ -7,7 +7,6 @@ const appLinks = [
   { label: "Interview Prep", to: "/interview-prep" },
   { label: "LeetCode", to: "/leetcode" },
   { label: "Profile", to: "/profile" },
-  { label: "Settings", to: "/settings" },
 ];
 
 export default function DashboardHeader() {
@@ -44,6 +43,7 @@ export default function DashboardHeader() {
         <Link to="/profile" className="ml-auto hidden sm:block text-sm text-secondary hover:text-ink transition-colors">
           {user?.displayName || user?.email}
         </Link>
+
         <button
           onClick={handleLogout}
           className="ml-3 rounded-lg border border-border px-4 py-1.5 text-sm text-secondary hover:text-ink hover:border-edge-strong transition-colors"
