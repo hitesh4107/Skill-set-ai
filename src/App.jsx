@@ -66,7 +66,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-          </Routes>
+        </Routes>
       </AuthProvider>
     </BrowserRouter>
   );

@@ -11,21 +11,13 @@ export const CERTIFICATION_PROVIDERS: CertificationProvider[] = [
   { id: "udemy", name: "Udemy", code: "UD", from: "#a435f0", to: "#6c1f9e" },
 ];
 
+export function getProvider(providerId: string): CertificationProvider {
+  return CERTIFICATION_PROVIDERS.find((provider) => provider.id === providerId) || CERTIFICATION_PROVIDERS[0];
+}
+
+export type { Certification, CertificationProvider };
+
 export const CERTIFICATIONS: Certification[] = [
-  {
-    id: "cisco-ccna",
-    name: "CCNA — Cisco Certified Network Associate",
-    provider: "cisco",
-    description:
-      "The industry-standard networking credential. Learn routing and switching, IP connectivity, security fundamentals, and network automation.",
-    duration: "6 months",
-    difficulty: "Advanced",
-    cost: "Paid",
-    costNote: "Exam fee applies",
-    tags: ["Networking", "Routing", "IP", "Automation"],
-    enrollUrl:
-      "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/entry/ccna/index.html",
-  },
   {
     id: "cisco-ccnp-enterprise",
     name: "CCNP Enterprise",
@@ -39,20 +31,6 @@ export const CERTIFICATIONS: Certification[] = [
     tags: ["Enterprise", "SD-WAN", "Architecture"],
     enrollUrl:
       "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/index.html",
-  },
-  {
-    id: "cisco-cyberops",
-    name: "Cisco CyberOps Associate",
-    provider: "cisco",
-    description:
-      "Start a security operations career: threat detection, SOC fundamentals, monitoring, and response using modern security tools.",
-    duration: "6 months",
-    difficulty: "Intermediate",
-    cost: "Paid",
-    costNote: "Exam fee applies",
-    tags: ["Security", "SOC", "SIEM", "Monitoring"],
-    enrollUrl:
-      "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/cyberops-associate/index.html",
   },
   {
     id: "ibm-ai-engineering",
@@ -121,7 +99,7 @@ export const CERTIFICATIONS: Certification[] = [
   },
   {
     id: "aws-solutions-architect",
-    name: "AWS Certified Solutions Architect — Associate",
+    name: "AWS Certified Solutions Architect - Associate",
     provider: "aws",
     description:
       "Design scalable, cost-effective, and secure systems using EC2, S3, VPC, RDS, and IAM across real architectural scenarios.",
@@ -134,7 +112,7 @@ export const CERTIFICATIONS: Certification[] = [
   },
   {
     id: "aws-developer",
-    name: "AWS Certified Developer — Associate",
+    name: "AWS Certified Developer - Associate",
     provider: "aws",
     description:
       "Master building and deploying cloud applications with AWS SDKs, CI/CD, serverless functions, and DynamoDB.",
@@ -173,7 +151,7 @@ export const CERTIFICATIONS: Certification[] = [
   },
   {
     id: "oracle-java-foundations",
-    name: "Oracle Certified Foundations Associate — Java",
+    name: "Oracle Certified Foundations Associate - Java",
     provider: "oracle",
     description:
       "A free credential covering Java basics, object-oriented programming, data types, and control flow for newcomers.",
@@ -206,7 +184,7 @@ export const CERTIFICATIONS: Certification[] = [
     duration: "2 months",
     difficulty: "Beginner",
     cost: "Free",
-    costNote: "Free learning path · exam fee applies",
+    costNote: "Free learning path \` exam fee applies",
     tags: ["Cloud", "Azure", "Fundamentals"],
     enrollUrl: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
   },
@@ -219,7 +197,7 @@ export const CERTIFICATIONS: Certification[] = [
     duration: "2 months",
     difficulty: "Beginner",
     cost: "Free",
-    costNote: "Free learning path · exam fee applies",
+    costNote: "Free learning path \` exam fee applies",
     tags: ["AI", "Azure OpenAI", "Machine Learning"],
     enrollUrl: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
   },
@@ -228,7 +206,7 @@ export const CERTIFICATIONS: Certification[] = [
     name: "Microsoft Azure Developer Associate (AZ-204)",
     provider: "microsoft",
     description:
-      "Build, test, and deploy cloud applications on Azure — compute, storage, security, monitoring, and solutions.",
+      "Build, test, and deploy cloud applications on Azure - compute, storage, security, monitoring, and solutions.",
     duration: "6 months",
     difficulty: "Advanced",
     cost: "Paid",
@@ -245,7 +223,7 @@ export const CERTIFICATIONS: Certification[] = [
     duration: "1 month",
     difficulty: "Beginner",
     cost: "Free",
-    costNote: "Free learning path · exam fee applies",
+    costNote: "Free learning path \` exam fee applies",
     tags: ["Power Apps", "Power BI", "Automation"],
     enrollUrl: "https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/",
   },
@@ -363,24 +341,7 @@ export const CERTIFICATIONS: Certification[] = [
     difficulty: "Intermediate",
     cost: "Paid",
     costNote: "Lifetime access",
-    tags: ["Python", "Automation", "Data Science"],
+    tags: ["Python", "Automation", "Data Science", "APIs", "Web Scraping", "GUI Apps"],
     enrollUrl: "https://www.udemy.com/course/100-days-of-code/",
   },
-  {
-    id: "udemy-react-complete",
-    name: "React — The Complete Guide",
-    provider: "udemy",
-    description:
-      "Deep dive into React, hooks, Redux, routing, performance, and Next.js with hundreds of hands-on examples.",
-    duration: "4 months",
-    difficulty: "Advanced",
-    cost: "Paid",
-    costNote: "Lifetime access",
-    tags: ["React", "Redux", "Next.js", "Hooks"],
-    enrollUrl: "https://www.udemy.com/course/react-the-complete-guide-incl-redux/",
-  },
 ];
-
-export function getProvider(id: string): CertificationProvider {
-  return CERTIFICATION_PROVIDERS.find((provider) => provider.id === id) ?? CERTIFICATION_PROVIDERS[0];
-}

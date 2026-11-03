@@ -1,4 +1,3 @@
-import { GeminiService } from "../gemini";
 import type {
   Project,
   ProjectDifficulty,
@@ -26,18 +25,26 @@ function normalizeProjects(value: unknown): Project[] {
   if (!Array.isArray(value)) return [];
   return value
     .filter((item): item is Record<string, unknown> => typeof item === "object" && item !== null)
-    .map((item, index) => ({
-      id: asString(item.id) || `project-${index}`,
-      title: asString(item.title),
-      description: asString(item.description),
-      difficulty: asDifficulty(item.difficulty),
-      estimatedTime: asString(item.estimatedTime, "2 weeks"),
-      skillsLearned: asStringArray(item.skillsLearned),
-      techStack: asStringArray(item.techStack),
-      githubUrl: asString(item.githubUrl),
-      learningOutcome: asString(item.learningOutcome),
-    }))
-    .filter((item) => item.title);
+    .map((item, index) => {
+      const githubUrl = asString(item.githubUrl);
+      // Remove projects with invalid/broken GitHub URLs
+      const validUrl = githubUrl && githubUrl.startsWith("https://") && githubUrl.length > 10
+        ? githubUrl
+        : undefined;
+      
+      return {
+        id: asString(item.id) || `project-${index}`,
+        title: asString(item.title),
+        description: asString(item.description),
+        difficulty: asDifficulty(item.difficulty),
+        estimatedTime: asString(item.estimatedTime, "2 weeks"),
+        skillsLearned: asStringArray(item.skillsLearned),
+        techStack: asStringArray(item.techStack),
+        githubUrl: validUrl,
+        learningOutcome: asString(item.learningOutcome),
+      };
+    })
+    .filter((item) => item.title && item.githubUrl); // Only keep projects with valid titles and GitHub URLs
 }
 
 function normalizeResult(raw: unknown): RecommendedProjectsResult {
