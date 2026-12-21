@@ -4,6 +4,7 @@ import AnalysisLoading from "../analysis/AnalysisLoading";
 import SkillGapAnalysis from "../skillgap/SkillGapAnalysis";
 import Roadmap from "../roadmap/Roadmap";
 import RecommendedProjects from "../projects/RecommendedProjects";
+import JobRecommendations from "../jobs/JobRecommendations";
 import GlassCard from "./GlassCard";
 import WelcomeCard from "./widgets/WelcomeCard";
 import ScoreTrio from "./widgets/ScoreTrio";
@@ -138,6 +139,8 @@ export default function Dashboard({ resumeText, userName, targetRole, onTargetRo
           </div>
 
           <RecommendedProjects resumeText={resumeText} targetRole={targetRole} />
+
+          <JobRecommendations resumeText={resumeText} />
 
           <CertificationsWidget certifications={dashboardData.certifications} />
         </div>

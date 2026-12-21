@@ -55,18 +55,27 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
       const particle = document.createElement('div');
       particle.className = 'particle absolute rounded-full will-change-transform';
       
+      // Calculate grid position
       const row = Math.floor(i / rows);
       const col = i % rows;
       const centerRow = Math.floor(rows / 2);
       const centerCol = Math.floor(rows / 2);
       
+      // Distance from center for stagger effects
       const distanceFromCenter = Math.sqrt(
         Math.pow(row - centerRow, 2) + Math.pow(col - centerCol, 2)
       );
       
+      // Staggered scale (larger in center)
       const scale = Math.max(0.1, 1.2 - distanceFromCenter * 0.12);
+      
+      // Staggered opacity (more opaque in center)
       const opacity = Math.max(0.05, 1 - distanceFromCenter * 0.1);
+      
+      // Color intensity based on distance
       const lightness = Math.max(15, 75 - distanceFromCenter * 6);
+      
+      // Glow intensity
       const glowSize = Math.max(0.5, 6 - distanceFromCenter * 0.5);
       
       particle.style.cssText = `
@@ -76,13 +85,12 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
         top: ${row * 1.8}rem;
         transform: scale(${scale});
         opacity: ${opacity};
-        background: hsl(4, 85%, ${lightness}%);
-        box-shadow: 0 0 ${glowSize * 0.2}rem 0 hsl(4, 85%, 60%);
+        background: hsl(210, 30%, ${lightness}%);
+        box-shadow: 0 0 ${glowSize * 0.2}rem 0 hsl(210, 30%, 60%);
         mix-blend-mode: screen;
         z-index: ${Math.round(totalParticles - distanceFromCenter * 5)};
         transition: transform 0.05s linear;
-      `;
-      
+      `
       container.appendChild(particle);
       particlesRef.current.push(particle);
     }
@@ -99,10 +107,12 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
         setCursor({ x, y });
       } else if (isStaticAnimation) {
         const timeSinceLastMove = Date.now() - lastMouseMoveRef.current;
+        
         if (timeSinceLastMove > 200) {
           const animationStrength = Math.min((timeSinceLastMove - 200) / 1000, 1);
           const subtleX = Math.sin(currentTime * 1.5) * 20 * animationStrength;
           const subtleY = Math.cos(currentTime * 1.2) * 16 * animationStrength;
+          
           setCursor({
             x: staticCursor.x + subtleX,
             y: staticCursor.y + subtleY
@@ -183,7 +193,7 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
 
   return (
     <section 
-      className={`relative w-full min-h-screen bg-black overflow-hidden ${className}`}
+      className={`relative w-full min-h-screen bg-[var(--color-bg-main)] overflow-hidden ${className}`}
       onMouseMove={handlePointerMove}
       onTouchMove={handlePointerMove}
     >
@@ -198,6 +208,7 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
           }}
         />
       </div>
+      
       {/* Hero Content Overlay */}
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6">
         {children ? (
@@ -207,22 +218,24 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
             {/* Main Title */}
             <div className="mb-16">
               <h1 className="text-8xl md:text-[10rem] lg:text-[14rem] xl:text-[16rem] font-black tracking-tighter leading-[0.8] mb-8">
-                <span className="bg-gradient-to-b from-red-300 via-red-500 to-red-800 bg-clip-text text-transparent drop-shadow-2xl">
+                <span className="bg-gradient-to-b from-indigo-300 via-cyan-300 to-indigo-200 bg-clip-text text-transparent drop-shadow-2xl">
                   {title}
                 </span>
               </h1>
+              
               {/* Subtitle */}
               <div className="space-y-4">
-                <h2 className="text-2xl md:text-4xl lg:text-5xl font-thin text-red-200/90 tracking-[0.2em] uppercase">
+                <h2 className="text-2xl md:text-4xl lg:text-5xl font-thin text-indigo-200/90 tracking-[0.2em] uppercase">
                   {subtitle}
                 </h2>
-                <div className="w-24 h-px bg-gradient-to-r from-transparent via-red-400 to-transparent mx-auto"></div>
+                <div className="w-24 h-px bg-gradient-to-r from-transparent via-indigo-400 to-transparent mx-auto"></div>
               </div>
             </div>
+            
             {/* Description */}
             {description && (
               <div className="mb-20">
-                <p className="text-lg md:text-xl lg:text-2xl text-red-100/60 font-light max-w-3xl mx-auto leading-relaxed">
+                <p className="text-lg md:text-xl lg:text-2xl text-indigo-100/60 font-light max-w-3xl mx-auto leading-relaxed">
                   {description}
                 </p>
               </div>
@@ -233,16 +246,16 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
                 {primaryButton && (
                   <button 
                     onClick={primaryButton.onClick}
-                    className="group relative px-12 py-6 bg-transparent border border-red-500/30 hover:border-red-400 text-red-200 hover:text-white font-medium text-lg tracking-wider uppercase transition-all duration-500 overflow-hidden"
+                    className="group relative px-12 py-6 bg-transparent border border-indigo-500/30 hover:border-indigo-400 text-indigo-200 hover:text-white font-medium text-lg tracking-wider uppercase transition-all duration-500 overflow-hidden"
                   >
                     <span className="relative z-10">{primaryButton.text}</span>
-                    <div className="absolute inset-0 bg-gradient-to-r from-red-600/0 via-red-500/20 to-red-600/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/0 via-indigo-500/20 to-indigo-600/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                   </button>
                 )}
                 {secondaryButton && (
                   <button 
                     onClick={secondaryButton.onClick}
-                    className="px-8 py-4 border-2 border-white/20 hover:border-red-400 text-white hover:text-red-400 font-semibold rounded-full transition-all duration-300 backdrop-blur-sm"
+                    className="px-8 py-4 border-2 border-white/20 hover:border-indigo-400 text-white hover:text-indigo-300 font-semibold rounded-full transition-all duration-300 backdrop-blur-sm"
                   >
                     {secondaryButton.text}
                   </button>
@@ -250,21 +263,22 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
               </div>
               {/* Interactive hint */}
               {interactiveHint && (
-                <div className="flex items-center justify-center gap-6 text-red-400/40 text-sm uppercase tracking-[0.3em]">
-                  <div className="w-12 h-px bg-gradient-to-r from-transparent to-red-500/30"></div>
+                <div className="flex items-center justify-center gap-6 text-indigo-400/40 text-sm uppercase tracking-[0.3em]">
+                  <div className="w-12 h-px bg-gradient-to-r from-transparent to-indigo-500/30"></div>
                   <span className="animate-pulse">{interactiveHint}</span>
-                  <div className="w-12 h-px bg-gradient-to-l from-transparent to-red-500/30"></div>
+                  <div className="w-12 h-px bg-gradient-to-l from-transparent to-indigo-500/30"></div>
                 </div>
               )}
             </div>
           </div>
         )}
       </div>
+      
       {/* Ambient Effects */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-20 left-20 w-80 h-80 bg-red-600/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-orange-600/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120vh] h-[120vh] bg-gradient-radial from-red-900/3 to-transparent rounded-full"></div>
+        <div className="absolute top-20 left-20 w-80 h-80 bg-indigo-600/5 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-20 w-96 h-96 bg-cyan-600/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120vh] h-[120vh] bg-gradient-radial from-indigo-900/3 to-transparent rounded-full"></div>
       </div>
     </section>
   );

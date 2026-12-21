@@ -10,6 +10,7 @@ import CertificationsPage from "./pages/CertificationsPage";
 import InterviewPrepPage from "./pages/InterviewPrepPage";
 import LeetCodePage from "./pages/LeetCodePage";
 import ProfilePage from "./pages/ProfilePage";
+import UpgradeResumePage from "./pages/UpgradeResumePage";
 export default function App() {
   return (
     <BrowserRouter>
@@ -63,6 +64,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <ProfilePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/upgrade-resume"
+            element={
+              <ProtectedRoute>
+                <UpgradeResumePage />
               </ProtectedRoute>
             }
           />
